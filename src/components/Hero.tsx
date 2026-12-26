@@ -28,7 +28,7 @@ export const Hero: React.FC<HeroProps> = ({ currentPhone }) => {
             {/* Location & Trust kicker (Clean unboxed text, anti-slop) */}
             <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-400">
               <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
-              <span>Desarrollo Web Comercial · Cartagena y Colombia</span>
+              <span>Desarrollador web freelance · Cartagena y Colombia</span>
             </div>
 
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white leading-[1.15] text-balance">
