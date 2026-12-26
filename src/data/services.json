@@ -1,0 +1,58 @@
+{
+  "items": [
+    {
+      "id": "landing-pages",
+      "number": "01",
+      "icon": "zap",
+      "featured": true,
+      "title": "Landing Pages (Páginas de Alta Conversión)",
+      "shortDesc": "Sitios de una sola página diseñados con precisión psicológica para presentar tu oferta y llevar al visitante a hacer clic en tu WhatsApp.",
+      "deliverables": [
+        "Diseño visual moderno adaptado 100% a celulares",
+        "Botones de llamado a la acción (CTA) directos a tu WhatsApp con mensaje predeterminado",
+        "Sección de propuesta de valor, beneficios y preguntas frecuentes",
+        "Velocidad de carga optimizada para conexiones móviles 4G",
+        "Integración con Google Analytics y Pixel si realizas pauta publicitaria"
+      ],
+      "idealFor": "Lanzamientos de servicios, profesionales independientes, cursos, promociones o pauta en Meta/Google Ads.",
+      "estimatedTime": "5 a 8 días hábiles",
+      "startingAtCop": "Inversión accesible para emprendedores"
+    },
+    {
+      "id": "sitios-corporativos",
+      "number": "02",
+      "icon": "globe",
+      "featured": false,
+      "title": "Páginas Web para Negocios y Consultorios",
+      "shortDesc": "El sitio web formal que tu empresa necesita para transmitir máxima confianza, posicionarse en Google y cerrar contratos con clientes exigentes.",
+      "deliverables": [
+        "Estructura multipágina o secciones completas (Inicio, Servicios, Nosotros, Contacto)",
+        "Formularios de contacto validados + botón flotante de WhatsApp",
+        "Mapa interactivo de ubicación y ficha de Google Perfil de Negocio",
+        "Optimización SEO inicial para búsquedas locales en Cartagena y Colombia",
+        "Asesoría para compra de dominio propio (.com o .co) y hosting a tu nombre"
+      ],
+      "idealFor": "Consultorios médicos y odontológicos, firmas contables y legales, empresas de turismo, hotelería y negocios locales.",
+      "estimatedTime": "10 a 14 días hábiles",
+      "startingAtCop": "Estructura modular a medida"
+    },
+    {
+      "id": "catalogos-whatsapp",
+      "number": "03",
+      "icon": "bag",
+      "featured": false,
+      "title": "Catálogos Digitales Livianos para WhatsApp",
+      "shortDesc": "Muestra tus productos, platos o servicios con precios claros en COP. Tus clientes eligen lo que quieren y el pedido llega formateado a tu chat sin comisiones abusivas.",
+      "deliverables": [
+        "Vitrina visual con fotos de productos, descripciones y precios en COP",
+        "Selector de cantidades y armado de carrito liviano",
+        "Generación de resumen de compra enviado directo a tu WhatsApp con 1 toque",
+        "Panel o archivo sencillo para actualizar precios tú mismo sin depender de nadie",
+        "Cero comisiones por venta mensual ni intermediarios"
+      ],
+      "idealFor": "Restaurantes, reposterías, tiendas de ropa, artesanías, distribuidoras y emprendedores comerciales.",
+      "estimatedTime": "7 a 12 días hábiles",
+      "startingAtCop": "Sin comisiones por pedido"
+    }
+  ]
+}

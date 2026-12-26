@@ -1,0 +1,25 @@
+{
+  "kicker": "Desarrollador web freelance · Cartagena y Colombia",
+  "headlineStart": "Páginas web rápidas que convierten visitas en",
+  "headlineHighlight": "clientes en tu WhatsApp",
+  "description": "Diseño y desarrollo soluciones web a medida para pequeños negocios, consultorios y profesionales independientes. Sin plantillas pesadas ni mensualidades sorpresa: sitios veloces en celular, con dominio a tu nombre y preparados para vender.",
+  "primaryCtaLabel": "Cotizar mi proyecto por WhatsApp",
+  "primaryCtaMessage": "Hola Jhonatan, me interesa cotizar una página web para mi negocio en Colombia. ¿Podrías darme más información?",
+  "secondaryCtaLabel": "Ver proyectos reales",
+  "secondaryCtaHref": "#proyectos",
+  "badges": [
+    {
+      "title": "Entrega en 1 a 2 semanas",
+      "subtitle": "Cumplimiento de fechas acordadas."
+    },
+    {
+      "title": "100% de tu propiedad",
+      "subtitle": "Dominio y código a tu nombre."
+    },
+    {
+      "title": "Atención directa",
+      "subtitle": "Hablas directamente con el desarrollador."
+    }
+  ],
+  "sceneCaption": "Experiencia 3D en tiempo real creada con Three.js · Renderizado PBR sin imágenes externas"
+}

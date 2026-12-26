@@ -1,0 +1,177 @@
+backend:
+  name: github
+  repo: jhonatancarreazo/Jhonatan_ReactPortfolio
+  branch: version-comercial-v2
+  commit_messages:
+    create: "content: crear {{collection}} ({{slug}})"
+    update: "content: actualizar {{collection}} ({{slug}})"
+    delete: "content: eliminar {{collection}} ({{slug}})"
+    uploadMedia: "media: subir {{path}}"
+    deleteMedia: "media: eliminar {{path}}"
+
+locale: "es"
+site_url: "https://jhonatancarreazo.dev"
+display_url: "https://jhonatancarreazo.dev"
+
+media_folder: "public/assets/images"
+public_folder: "/assets/images"
+
+collections:
+  - name: "configuracion"
+    label: "Sitio y textos"
+    format: "json"
+    files:
+      - name: "site"
+        label: "Contacto, redes y disponibilidad"
+        file: "src/data/site.json"
+        fields:
+          - { label: "Nombre de marca", name: "brandName", widget: "string" }
+          - { label: "Sufijo de marca", name: "brandSuffix", widget: "string" }
+          - { label: "Ubicación", name: "location", widget: "string" }
+          - { label: "WhatsApp (solo dígitos con 57)", name: "whatsappNumber", widget: "string", hint: "Ej: 573015856174 (sin + ni espacios)" }
+          - { label: "Correo electrónico (opcional)", name: "email", widget: "string", required: false }
+          - { label: "GitHub URL (opcional)", name: "githubUrl", widget: "string", required: false }
+          - { label: "LinkedIn URL (opcional)", name: "linkedinUrl", widget: "string", required: false }
+          - { label: "Instagram URL (opcional)", name: "instagramUrl", widget: "string", required: false }
+          - { label: "Descripción del pie de página", name: "footerTagline", widget: "text" }
+          - label: "Disponibilidad y cierre final (CTA)"
+            name: "availability"
+            widget: "object"
+            fields:
+              - { label: "Disponible actualmente", name: "isAvailable", widget: "boolean", default: true }
+              - { label: "Etiqueta de estado", name: "badge", widget: "string" }
+              - { label: "Título principal", name: "headline", widget: "string" }
+              - { label: "Descripción", name: "description", widget: "text" }
+              - { label: "Texto del botón", name: "ctaLabel", widget: "string" }
+              - { label: "Mensaje de WhatsApp", name: "whatsappMessage", widget: "text" }
+              - label: "Notas de confianza"
+                name: "reassurance"
+                widget: "list"
+                field: { label: "Nota", name: "item", widget: "string" }
+
+      - name: "hero"
+        label: "Inicio (Hero)"
+        file: "src/data/hero.json"
+        fields:
+          - { label: "Etiqueta superior (kicker)", name: "kicker", widget: "string" }
+          - { label: "Título (inicio)", name: "headlineStart", widget: "string" }
+          - { label: "Título (parte destacada en gradiente)", name: "headlineHighlight", widget: "string" }
+          - { label: "Descripción", name: "description", widget: "text" }
+          - { label: "Botón principal", name: "primaryCtaLabel", widget: "string" }
+          - { label: "Mensaje de WhatsApp (botón principal)", name: "primaryCtaMessage", widget: "text" }
+          - { label: "Botón secundario", name: "secondaryCtaLabel", widget: "string" }
+          - { label: "Enlace botón secundario", name: "secondaryCtaHref", widget: "string" }
+          - label: "Puntos de confianza (3 recomendados)"
+            name: "badges"
+            widget: "list"
+            summary: "{{fields.title}}"
+            fields:
+              - { label: "Título", name: "title", widget: "string" }
+              - { label: "Subtítulo", name: "subtitle", widget: "string" }
+          - { label: "Pie de escena 3D", name: "sceneCaption", widget: "string" }
+
+      - name: "about"
+        label: "Sobre mí"
+        file: "src/data/about.json"
+        fields:
+          - { label: "Etiqueta superior (kicker)", name: "kicker", widget: "string" }
+          - { label: "Título", name: "headline", widget: "string" }
+          - label: "Párrafos"
+            name: "paragraphs"
+            widget: "list"
+            field: { label: "Párrafo", name: "text", widget: "text" }
+          - label: "Garantías"
+            name: "guarantees"
+            widget: "list"
+            summary: "{{fields.title}}"
+            fields:
+              - { label: "Título", name: "title", widget: "string" }
+              - { label: "Descripción", name: "description", widget: "text" }
+          - { label: "Texto del botón", name: "ctaLabel", widget: "string" }
+          - { label: "Mensaje de WhatsApp", name: "ctaMessage", widget: "text" }
+          - { label: "Título de habilidades", name: "skillsTitle", widget: "string" }
+          - label: "Habilidades"
+            name: "skills"
+            widget: "list"
+            summary: "{{fields.name}}"
+            fields:
+              - { label: "Nombre", name: "name", widget: "string" }
+              - { label: "Descripción", name: "desc", widget: "string" }
+          - { label: "Título nota al pie", name: "footnoteTitle", widget: "string" }
+          - { label: "Descripción nota al pie", name: "footnoteDesc", widget: "text" }
+
+  - name: "catalogo"
+    label: "Proyectos y servicios"
+    format: "json"
+    files:
+      - name: "projects"
+        label: "Proyectos"
+        file: "src/data/projects.json"
+        fields:
+          - label: "Lista de proyectos"
+            name: "items"
+            label_singular: "Proyecto"
+            widget: "list"
+            summary: "{{fields.title}} ({{fields.type}})"
+            fields:
+              - { label: "ID único", name: "id", widget: "string", hint: "Sin espacios ni tildes, ej: tienda-ejemplo" }
+              - { label: "Título", name: "title", widget: "string" }
+              - { label: "Categoría visible", name: "category", widget: "string" }
+              - label: "Pestaña de filtro"
+                name: "filterGroup"
+                widget: "select"
+                default: "negocio"
+                options:
+                  - { label: "Negocios Locales", value: "negocio" }
+                  - { label: "Marca Personal", value: "marca" }
+                  - { label: "Catálogos WhatsApp", value: "catalogo" }
+                  - { label: "Otro (solo en Todos)", value: "otro" }
+              - label: "Tipo"
+                name: "type"
+                widget: "select"
+                default: "Proyecto Real"
+                options:
+                  - "Proyecto Real"
+                  - "Demostración de Alto Rendimiento"
+              - { label: "Descripción corta", name: "description", widget: "text" }
+              - { label: "Reto del cliente / negocio", name: "clientNeed", widget: "text" }
+              - { label: "Solución implementada", name: "solution", widget: "text" }
+              - label: "Tecnologías"
+                name: "technologies"
+                widget: "list"
+                field: { label: "Tecnología", name: "tech", widget: "string" }
+              - { label: "Imagen de vista previa", name: "imageSrc", widget: "image" }
+              - { label: "URL demo / sitio en vivo (opcional)", name: "liveUrl", widget: "string", required: false }
+              - { label: "URL GitHub (opcional)", name: "githubUrl", widget: "string", required: false }
+              - { label: "Nota al pie del modal (opcional)", name: "demoNote", widget: "string", required: false }
+
+      - name: "services"
+        label: "Servicios"
+        file: "src/data/services.json"
+        fields:
+          - label: "Lista de servicios"
+            name: "items"
+            label_singular: "Servicio"
+            widget: "list"
+            summary: "{{fields.number}} — {{fields.title}}"
+            fields:
+              - { label: "ID único", name: "id", widget: "string" }
+              - { label: "Número", name: "number", widget: "string", hint: "Ej: 01, 02, 03" }
+              - label: "Ícono"
+                name: "icon"
+                widget: "select"
+                default: "zap"
+                options:
+                  - { label: "Rayo (Landing)", value: "zap" }
+                  - { label: "Globo (Sitio corporativo)", value: "globe" }
+                  - { label: "Bolsa (Catálogo WhatsApp)", value: "bag" }
+              - { label: "Destacado (Más Solicitado)", name: "featured", widget: "boolean", default: false }
+              - { label: "Título", name: "title", widget: "string" }
+              - { label: "Descripción corta", name: "shortDesc", widget: "text" }
+              - label: "¿Qué incluye?"
+                name: "deliverables"
+                widget: "list"
+                field: { label: "Entregable", name: "item", widget: "string" }
+              - { label: "Ideal para", name: "idealFor", widget: "text" }
+              - { label: "Tiempo estimado", name: "estimatedTime", widget: "string" }
+              - { label: "Referencia de inversión", name: "startingAtCop", widget: "string" }

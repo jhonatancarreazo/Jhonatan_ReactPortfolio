@@ -1,0 +1,68 @@
+{
+  "items": [
+    {
+      "id": "moon-window-cleaning",
+      "title": "Moon Window Cleaning Services",
+      "category": "Servicios & Negocio Internacional",
+      "filterGroup": "negocio",
+      "type": "Proyecto Real",
+      "description": "Landing page bilingüe de alto rendimiento para empresa de servicios de limpieza residencial y comercial en Estados Unidos (Maryland, Virginia y DC), enfocada en captación de clientes y cotizaciones directas.",
+      "clientNeed": "Establecer una presencia digital profesional e internacional en EE. UU. con soporte bilingüe (EN/ES), transmisión de confianza (licencias y seguros) y un canal rápido para solicitudes de presupuesto.",
+      "solution": "Sitio web ultra-rápido e intuitivo con selector de idioma dinámico, formulario interactivo de cotizaciones (\"Get a Quote\"), catálogo estructurado de 11+ servicios, integración con reseñas de Google y contacto directo vía WhatsApp.",
+      "technologies": [
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "i18n (Bilingüe EN/ES)",
+        "Vite",
+        "Mobile-First"
+      ],
+      "imageSrc": "/assets/images/preview_moon_windows_cleaning_services.png",
+      "liveUrl": "https://jhonatancarreazo.github.io/moon-windows/moon-windows-v2/",
+      "githubUrl": "",
+      "demoNote": "Enfoque en internacionalización, conversión B2C/B2B y carga optimizada de medios."
+    },
+    {
+      "id": "gise-cassiani",
+      "title": "Portafolio UGC Gise Cassiani",
+      "category": "Marca Personal & UGC",
+      "filterGroup": "marca",
+      "type": "Proyecto Real",
+      "description": "Plataforma web para creadora de contenido UGC, diseñada para presentar videos demostrativos, métricas de impacto y conectar con marcas comerciales.",
+      "clientNeed": "Desarrollar una presencia digital limpia e intuitiva para exhibir contenido estético y conectar de manera directa con marcas que buscan marketing de contenidos auténtico.",
+      "solution": "Diseño responsive con paleta de tonos cálidos y orgánicos, integración de reproductores de video, resaltado de estadísticas clave de conversión y botones de contacto directo.",
+      "technologies": [
+        "React",
+        "CSS Moderno",
+        "Tipografía Editorial",
+        "Responsive Layout",
+        "Mobile-First"
+      ],
+      "imageSrc": "/assets/images/preview_portafolio_ugc_gise_cassiani.png",
+      "liveUrl": "https://gisecassiani.vercel.app/",
+      "githubUrl": "",
+      "demoNote": "Enfoque en autoridad profesional y lectura fluida."
+    },
+    {
+      "id": "aroma-tradicion",
+      "title": "Catálogo Interactivo Aroma y Tradición",
+      "category": "Gastronomía & Domicilios",
+      "filterGroup": "catalogo",
+      "type": "Demostración de Alto Rendimiento",
+      "description": "Menú digital para restaurante con armado de pedido en tiempo real y envío formateado directo al WhatsApp del negocio sin comisiones.",
+      "clientNeed": "Muchos negocios de comida y productos locales pierden hasta un 30% en plataformas de domicilios. Necesitan un catálogo directo y accesible.",
+      "solution": "Arquitectura ligera que permite navegar platillos con precios en COP, agregar al carrito y generar el mensaje exacto con productos y dirección listo para enviar.",
+      "technologies": [
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "WhatsApp Deep Link",
+        "State Store"
+      ],
+      "imageSrc": "/assets/images/preview_digital_catalog_1792873608421.jpg",
+      "liveUrl": "",
+      "githubUrl": "",
+      "demoNote": "Solución aplicable a cualquier restaurante o tienda en Colombia."
+    }
+  ]
+}
