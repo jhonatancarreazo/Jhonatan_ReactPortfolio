@@ -1,13 +1,13 @@
+import siteData from '../data/site.json' with { type: 'json' };
+
 /**
  * Helper to construct direct WhatsApp links with formatted messages
  */
 
-export const DEFAULT_WHATSAPP_NUMBER = '573015856174'; // Placeholder to be replaced by Jhonatan
+export const DEFAULT_WHATSAPP_NUMBER = siteData.whatsappNumber;
 
 export function getStoredWhatsAppNumber(): string {
-  if (typeof window === 'undefined') return DEFAULT_WHATSAPP_NUMBER;
-  const stored = localStorage.getItem('jc_wa_phone');
-  return stored && stored.trim().length > 7 ? stored.trim() : DEFAULT_WHATSAPP_NUMBER;
+  return DEFAULT_WHATSAPP_NUMBER;
 }
 
 export function saveStoredWhatsAppNumber(num: string): void {
@@ -16,7 +16,7 @@ export function saveStoredWhatsAppNumber(num: string): void {
 }
 
 export function buildWhatsAppUrl(message: string, customPhone?: string): string {
-  const phone = (customPhone && customPhone.trim().length > 6) ? customPhone.trim() : getStoredWhatsAppNumber();
+  const phone = customPhone && customPhone.trim().length > 6 ? customPhone.trim() : getStoredWhatsAppNumber();
   const encodedText = encodeURIComponent(message);
   return `https://wa.me/${phone}?text=${encodedText}`;
 }

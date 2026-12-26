@@ -1,17 +1,21 @@
 import React from 'react';
-import { Mail, Globe, ArrowUp } from 'lucide-react';
-import { buildWhatsAppUrl } from '../utils/whatsapp';
+import { Mail, Globe, ArrowUp, ArrowUpRight } from 'lucide-react';
+import siteData from '../data/site.json' with { type: 'json' };
 
 interface FooterProps {
   currentPhone: string;
 }
 
-export const Footer: React.FC<FooterProps> = ({ currentPhone }) => {
+export const Footer: React.FC<FooterProps> = () => {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const currentYear = new Date().getFullYear();
+  const email = siteData.email.trim();
+  const githubUrl = siteData.githubUrl.trim();
+  const linkedinUrl = siteData.linkedinUrl.trim();
+  const instagramUrl = siteData.instagramUrl.trim();
 
   return (
     <footer className="bg-slate-950 border-t border-slate-900 text-slate-400 text-xs py-12">
@@ -20,10 +24,11 @@ export const Footer: React.FC<FooterProps> = ({ currentPhone }) => {
           {/* Brand */}
           <div className="space-y-1 text-center md:text-left">
             <a href="#" className="text-base font-bold text-white tracking-tight hover:text-emerald-400 transition-colors">
-              Jhonatan Carreazo<span className="text-emerald-500">.dev</span>
+              {siteData.brandName}
+              <span className="text-emerald-500">{siteData.brandSuffix}</span>
             </a>
             <p className="text-slate-400">
-              Desarrollo web comercial, rápido y enfocado en ventas desde Cartagena, Colombia.
+              {siteData.footerTagline}
             </p>
           </div>
 
@@ -52,12 +57,54 @@ export const Footer: React.FC<FooterProps> = ({ currentPhone }) => {
         {/* Bottom row */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left text-slate-400">
           <div>
-            &copy; {currentYear} Jhonatan Carreazo. Todos los derechos reservados.
+            &copy; {currentYear} {siteData.brandName}. Todos los derechos reservados.
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            {email && (
+              <a
+                href={`mailto:${email}`}
+                className="flex items-center gap-1 hover:text-white transition-colors"
+              >
+                <Mail className="w-3.5 h-3.5 text-emerald-500" />
+                <span>{email}</span>
+              </a>
+            )}
+            {githubUrl && (
+              <a
+                href={githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-0.5 hover:text-white transition-colors"
+              >
+                <span>GitHub</span>
+                <ArrowUpRight className="w-3 h-3" />
+              </a>
+            )}
+            {linkedinUrl && (
+              <a
+                href={linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-0.5 hover:text-white transition-colors"
+              >
+                <span>LinkedIn</span>
+                <ArrowUpRight className="w-3 h-3" />
+              </a>
+            )}
+            {instagramUrl && (
+              <a
+                href={instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-0.5 hover:text-white transition-colors"
+              >
+                <span>Instagram</span>
+                <ArrowUpRight className="w-3 h-3" />
+              </a>
+            )}
             <span className="flex items-center gap-1">
               <Globe className="w-3.5 h-3.5 text-emerald-500" />
-              <span>Cartagena de Indias, Colombia</span>
+              <span>{siteData.location}</span>
             </span>
           </div>
         </div>

@@ -1,57 +1,17 @@
 import React, { useState } from 'react';
-import { ExternalLink, Check, ShieldCheck, ArrowUpRight, X } from 'lucide-react';
+import { ExternalLink, ArrowUpRight, X, Code2 } from 'lucide-react';
 import { Project } from '../types';
+import projectsData from '../data/projects.json' with { type: 'json' };
 
 export const ProjectsSection: React.FC = () => {
   const [selectedFilter, setSelectedFilter] = useState<'all' | 'negocio' | 'marca' | 'catalogo'>('all');
   const [activeProjectModal, setActiveProjectModal] = useState<Project | null>(null);
 
-  const projects: Project[] = [
-    {
-  id: 'moon-window-cleaning',
-  title: 'Moon Window Cleaning Services',
-  category: 'Servicios & Negocio Internacional',
-  type: 'Proyecto Real',
-  description: 'Landing page bilingüe de alto rendimiento para empresa de servicios de limpieza residencial y comercial en Estados Unidos (Maryland, Virginia y DC), enfocada en captación de clientes y cotizaciones directas.',
-  clientNeed: 'Establecer una presencia digital profesional e internacional en EE. UU. con soporte bilingüe (EN/ES), transmisión de confianza (licencias y seguros) y un canal rápido para solicitudes de presupuesto.',
-  solution: 'Sitio web ultra-rápido e intuitivo con selector de idioma dinámico, formulario interactivo de cotizaciones ("Get a Quote"), catálogo estructurado de 11+ servicios, integración con reseñas de Google y contacto directo vía WhatsApp.',
-  technologies: ['React', 'TypeScript', 'Tailwind CSS', 'i18n (Bilingüe EN/ES)', 'Vite', 'Mobile-First'],
-  imageSrc: '/assets/images/preview_moon_windows_cleaning_services.png',
-  liveUrl: 'https://jhonatancarreazo.github.io/moon-windows/moon-windows-v2/',
-  demoNote: 'Enfoque en internacionalización, conversión B2C/B2B y carga optimizada de medios.',
-},
-    {
-      id: 'gise-cassiani',
-      title: 'Portafolio UGC Gise Cassiani',
-      category: 'Marca Personal & UGC',
-      type: 'Proyecto Real',
-      description: 'Plataforma web para creadora de contenido UGC, diseñada para presentar videos demostrativos, métricas de impacto y conectar con marcas comerciales.',
-      clientNeed: 'Desarrollar una presencia digital limpia e intuitiva para exhibir contenido estético y conectar de manera directa con marcas que buscan marketing de contenidos auténtico.',
-      solution: 'Diseño responsive con paleta de tonos cálidos y orgánicos, integración de reproductores de video, resaltado de estadísticas clave de conversión y botones de contacto directo.',
-      technologies: ['React', 'CSS Moderno', 'Tipografía Editorial', 'Responsive Layout', 'Mobile-First'],
-      imageSrc: '/assets/images/preview_portafolio_ugc_gise_cassiani.png',
-      liveUrl: 'https://gisecassiani.vercel.app/',
-      demoNote: 'Enfoque en autoridad profesional y lectura fluida.',
-    },
-    {
-      id: 'aroma-tradicion',
-      title: 'Catálogo Interactivo Aroma y Tradición',
-      category: 'Gastronomía & Domicilios',
-      type: 'Demostración de Alto Rendimiento',
-      description: 'Menú digital para restaurante con armado de pedido en tiempo real y envío formateado directo al WhatsApp del negocio sin comisiones.',
-      clientNeed: 'Muchos negocios de comida y productos locales pierden hasta un 30% en plataformas de domicilios. Necesitan un catálogo directo y accesible.',
-      solution: 'Arquitectura ligera que permite navegar platillos con precios en COP, agregar al carrito y generar el mensaje exacto con productos y dirección listo para enviar.',
-      technologies: ['React', 'TypeScript', 'Tailwind CSS', 'WhatsApp Deep Link', 'State Store'],
-      imageSrc: '/assets/images/preview_digital_catalog_1792873608421.jpg',
-      demoNote: 'Solución aplicable a cualquier restaurante o tienda en Colombia.',
-    },
-  ];
+  const projects: Project[] = projectsData.items as Project[];
 
   const filteredProjects = projects.filter((p) => {
-    if (selectedFilter === 'negocio') return p.id === 'consultorio-dental';
-    if (selectedFilter === 'marca') return p.id === 'gise-cassiani';
-    if (selectedFilter === 'catalogo') return p.id === 'aroma-tradicion';
-    return true;
+    if (selectedFilter === 'all') return true;
+    return p.filterGroup === selectedFilter;
   });
 
   return (
@@ -71,7 +31,7 @@ export const ProjectsSection: React.FC = () => {
             </p>
           </div>
 
-          {/* Filter Tabs (Interactive Segmented Control) */}
+          {/* Filter Tabs */}
           <div className="flex items-center gap-1.5 p-1 bg-slate-900 border border-slate-800 rounded-xl overflow-x-auto shrink-0">
             <button
               onClick={() => setSelectedFilter('all')}
@@ -81,7 +41,7 @@ export const ProjectsSection: React.FC = () => {
                   : 'text-slate-400 hover:text-white'
               }`}
             >
-              Todos (3)
+              Todos ({projects.length})
             </button>
             <button
               onClick={() => setSelectedFilter('negocio')}
@@ -123,7 +83,7 @@ export const ProjectsSection: React.FC = () => {
               key={project.id}
               className="flex flex-col bg-slate-900/90 border border-slate-800 hover:border-slate-700 rounded-2xl overflow-hidden transition-all group"
             >
-              {/* Image Preview Container with Fallback */}
+              {/* Image Preview */}
               <div className="relative aspect-[16/10] bg-slate-950 overflow-hidden border-b border-slate-800">
                 <img
                   src={project.imageSrc}
@@ -132,7 +92,6 @@ export const ProjectsSection: React.FC = () => {
                   className="w-full h-full object-cover object-top group-hover:scale-103 transition-transform duration-300"
                 />
 
-                {/* Status Badge in Image (Top-Right, Unboxed clean overlay) */}
                 <div className="absolute top-3 right-3 px-2.5 py-1 rounded bg-slate-950/80 backdrop-blur-sm border border-slate-700/80 text-[11px] font-medium text-emerald-300 flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                   <span>{project.type}</span>
@@ -142,7 +101,6 @@ export const ProjectsSection: React.FC = () => {
               {/* Card Body */}
               <div className="p-6 flex-1 flex flex-col justify-between">
                 <div>
-                  {/* Clean unboxed metadata with dot separator (No pill badges) */}
                   <div className="flex items-center gap-2 text-xs text-slate-400 mb-2">
                     <span className="text-emerald-400 font-medium">{project.category}</span>
                     <span aria-hidden="true">·</span>
@@ -157,7 +115,6 @@ export const ProjectsSection: React.FC = () => {
                     {project.description}
                   </p>
 
-                  {/* Tech stack text list */}
                   <div className="flex flex-wrap gap-x-2 gap-y-1 text-[11px] text-slate-400 mb-5 font-mono">
                     {project.technologies.slice(0, 3).map((tech, i) => (
                       <span key={i} className="text-slate-400">
@@ -168,7 +125,7 @@ export const ProjectsSection: React.FC = () => {
                 </div>
 
                 {/* Action Buttons */}
-                <div className="pt-4 border-t border-slate-800 flex items-center justify-between gap-3">
+                <div className="pt-4 border-t border-slate-800 flex items-center justify-between gap-2">
                   <button
                     onClick={() => setActiveProjectModal(project)}
                     className="text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition-colors flex items-center gap-1"
@@ -177,24 +134,40 @@ export const ProjectsSection: React.FC = () => {
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </button>
 
-                  {project.liveUrl ? (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium flex items-center gap-1.5 transition-colors"
-                    >
-                      <span>Abrir demo</span>
-                      <ExternalLink className="w-3 h-3 text-slate-400" />
-                    </a>
-                  ) : (
-                    <button
-                      onClick={() => setActiveProjectModal(project)}
-                      className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium flex items-center gap-1.5 transition-colors"
-                    >
-                      <span>Explorar</span>
-                    </button>
-                  )}
+                  <div className="flex items-center gap-2">
+                    {project.githubUrl && (
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Código en GitHub de ${project.title}`}
+                        className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition-colors"
+                      >
+                        <Code2 className="w-3.5 h-3.5" />
+                      </a>
+                    )}
+
+                    {project.liveUrl ? (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium flex items-center gap-1.5 transition-colors"
+                      >
+                        <span>Abrir demo</span>
+                        <ExternalLink className="w-3 h-3 text-slate-400" />
+                      </a>
+                    ) : (
+                      !project.githubUrl && (
+                        <button
+                          onClick={() => setActiveProjectModal(project)}
+                          className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium flex items-center gap-1.5 transition-colors"
+                        >
+                          <span>Explorar</span>
+                        </button>
+                      )
+                    )}
+                  </div>
                 </div>
               </div>
             </div>
@@ -270,14 +243,38 @@ export const ProjectsSection: React.FC = () => {
             </div>
 
             {/* Modal Footer */}
-            <div className="p-4 px-6 border-t border-slate-800 bg-slate-950/60 flex items-center justify-between">
+            <div className="p-4 px-6 border-t border-slate-800 bg-slate-950/60 flex flex-wrap items-center justify-between gap-3">
               <span className="text-xs text-slate-400">{activeProjectModal.demoNote}</span>
-              <button
-                onClick={() => setActiveProjectModal(null)}
-                className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold rounded-lg"
-              >
-                Cerrar
-              </button>
+              <div className="flex items-center gap-2">
+                {activeProjectModal.githubUrl && (
+                  <a
+                    href={activeProjectModal.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-lg inline-flex items-center gap-1.5"
+                  >
+                    <Code2 className="w-3.5 h-3.5" />
+                    <span>GitHub</span>
+                  </a>
+                )}
+                {activeProjectModal.liveUrl && (
+                  <a
+                    href={activeProjectModal.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-3 py-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-semibold rounded-lg inline-flex items-center gap-1.5"
+                  >
+                    <span>Ver demo</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                )}
+                <button
+                  onClick={() => setActiveProjectModal(null)}
+                  className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold rounded-lg"
+                >
+                  Cerrar
+                </button>
+              </div>
             </div>
           </div>
         </div>

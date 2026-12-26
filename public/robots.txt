@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://jhonatancarreazo.dev/sitemap.xml
+
+Disallow: /admin/

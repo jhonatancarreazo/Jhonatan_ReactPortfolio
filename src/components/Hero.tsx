@@ -1,7 +1,8 @@
 import React from 'react';
-import { ArrowUpRight, CheckCircle2, MessageSquare, Sparkles } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, MessageSquare } from 'lucide-react';
 import { ThreeDeviceScene } from './ThreeDeviceScene';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
+import heroData from '../data/hero.json' with { type: 'json' };
 
 interface HeroProps {
   currentPhone: string;
@@ -9,10 +10,7 @@ interface HeroProps {
 
 export const Hero: React.FC<HeroProps> = ({ currentPhone }) => {
   const handleQuoteClick = () => {
-    const url = buildWhatsAppUrl(
-      'Hola Jhonatan, me interesa cotizar una página web para mi negocio en Colombia. ¿Podrías darme más información?',
-      currentPhone
-    );
+    const url = buildWhatsAppUrl(heroData.primaryCtaMessage, currentPhone);
     window.open(url, '_blank', 'noopener,noreferrer');
   };
 
@@ -25,21 +23,21 @@ export const Hero: React.FC<HeroProps> = ({ currentPhone }) => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           {/* Left Column: Value Proposition & CTAs */}
           <div className="lg:col-span-6 space-y-6 text-center lg:text-left">
-            {/* Location & Trust kicker (Clean unboxed text, anti-slop) */}
+            {/* Location & Trust kicker */}
             <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-400">
               <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
-              <span>Desarrollador web freelance · Cartagena y Colombia</span>
+              <span>{heroData.kicker}</span>
             </div>
 
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white leading-[1.15] text-balance">
-              Páginas web rápidas que convierten visitas en{' '}
+              {heroData.headlineStart}{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-sky-400">
-                clientes en tu WhatsApp
+                {heroData.headlineHighlight}
               </span>
             </h1>
 
             <p className="text-base sm:text-lg text-slate-300 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-              Diseño y desarrollo soluciones web a medida para pequeños negocios, consultorios y profesionales independientes. Sin plantillas pesadas ni mensualidades sorpresa: sitios veloces en celular, con dominio a tu nombre y preparados para vender.
+              {heroData.description}
             </p>
 
             {/* CTAs */}
@@ -49,43 +47,29 @@ export const Hero: React.FC<HeroProps> = ({ currentPhone }) => {
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-sm font-semibold text-slate-950 bg-emerald-400 hover:bg-emerald-300 rounded-xl shadow-lg shadow-emerald-500/20 hover:shadow-emerald-500/30 transition-all active:scale-98"
               >
                 <MessageSquare className="w-4 h-4" />
-                <span>Cotizar mi proyecto por WhatsApp</span>
+                <span>{heroData.primaryCtaLabel}</span>
                 <ArrowUpRight className="w-4 h-4" />
               </button>
 
               <a
-                href="#proyectos"
+                href={heroData.secondaryCtaHref}
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-medium text-slate-300 hover:text-white bg-slate-900/80 hover:bg-slate-800 border border-slate-800 rounded-xl transition-all"
               >
-                <span>Ver proyectos reales</span>
+                <span>{heroData.secondaryCtaLabel}</span>
               </a>
             </div>
 
-            {/* Honest Trust Badges (Claim-to-proof unboxed list) */}
+            {/* Honest Trust Badges */}
             <div className="pt-4 border-t border-slate-800/80 grid grid-cols-1 sm:grid-cols-3 gap-3 text-left">
-              <div className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                <span className="text-xs text-slate-400">
-                  <strong className="text-slate-200 block font-medium">Entrega en 1 a 2 semanas</strong>
-                  Cumplimiento de fechas acordadas.
-                </span>
-              </div>
-
-              <div className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                <span className="text-xs text-slate-400">
-                  <strong className="text-slate-200 block font-medium">100% de tu propiedad</strong>
-                  Dominio y código a tu nombre.
-                </span>
-              </div>
-
-              <div className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                <span className="text-xs text-slate-400">
-                  <strong className="text-slate-200 block font-medium">Atención directa</strong>
-                  Hablas directamente con el desarrollador.
-                </span>
-              </div>
+              {heroData.badges.map((badge, idx) => (
+                <div key={idx} className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <span className="text-xs text-slate-400">
+                    <strong className="text-slate-200 block font-medium">{badge.title}</strong>
+                    {badge.subtitle}
+                  </span>
+                </div>
+              ))}
             </div>
           </div>
 
@@ -94,7 +78,7 @@ export const Hero: React.FC<HeroProps> = ({ currentPhone }) => {
             <ThreeDeviceScene />
             <div className="mt-2 text-center lg:text-right">
               <span className="text-[11px] text-slate-500">
-                Experiencia 3D en tiempo real creada con Three.js · Renderizado PBR sin imágenes externas
+                {heroData.sceneCaption}
               </span>
             </div>
           </div>

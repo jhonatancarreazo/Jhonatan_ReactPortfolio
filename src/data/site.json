@@ -1,0 +1,24 @@
+{
+  "brandName": "Jhonatan Carreazo",
+  "brandSuffix": ".dev",
+  "location": "Cartagena de Indias, Colombia",
+  "whatsappNumber": "573015856174",
+  "email": "",
+  "githubUrl": "",
+  "linkedinUrl": "",
+  "instagramUrl": "",
+  "footerTagline": "Desarrollo web comercial, rápido y enfocado en ventas desde Cartagena, Colombia.",
+  "availability": {
+    "isAvailable": true,
+    "badge": "Disponibilidad Inmediata para Nuevos Proyectos",
+    "headline": "¿Listo para darle a tu negocio la presencia digital que merece?",
+    "description": "Escríbeme hoy mismo por WhatsApp. Revisamos lo que necesitas, definimos los tiempos y te entrego una cotización clara sin sorpresas.",
+    "ctaLabel": "Iniciar conversación en WhatsApp",
+    "whatsappMessage": "Hola Jhonatan, estuve revisando todo tu portafolio y estoy listo para cotizar el desarrollo de mi página web.",
+    "reassurance": [
+      "Respuesta promedio: < 2 horas",
+      "Sin compromiso inicial",
+      "Cartagena y toda Colombia"
+    ]
+  }
+}

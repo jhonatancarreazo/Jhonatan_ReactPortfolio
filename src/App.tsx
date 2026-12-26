@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { ServicesSection } from './components/ServicesSection';
@@ -10,23 +10,13 @@ import { FaqSection } from './components/FaqSection';
 import { CtaFinalSection } from './components/CtaFinalSection';
 import { Footer } from './components/Footer';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
-import { getStoredWhatsAppNumber } from './utils/whatsapp';
+import { DEFAULT_WHATSAPP_NUMBER } from './utils/whatsapp';
 
 export default function App() {
-  const [currentPhone, setCurrentPhone] = useState<string>('573000000000');
-
-  useEffect(() => {
-    setCurrentPhone(getStoredWhatsAppNumber());
-  }, []);
-
-  const handlePhoneChange = (newPhone: string) => {
-    setCurrentPhone(newPhone);
-  };
+  const [currentPhone] = useState<string>(DEFAULT_WHATSAPP_NUMBER);
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-emerald-500/30 selection:text-emerald-200">
-
-
       {/* Main Top Navigation */}
       <Navbar currentPhone={currentPhone} />
 
