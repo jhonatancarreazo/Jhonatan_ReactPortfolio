@@ -1,0 +1,25 @@
+{
+  "kicker": "Frontend Developer · Freelance & Remote · UTC-5 (Colombia)",
+  "headlineStart": "Fast, reliable websites built to",
+  "headlineHighlight": "turn visitors into clients",
+  "description": "I design and build custom websites, landing pages, and digital catalogs with React, TypeScript, and Tailwind CSS. No bloated templates or surprise fees—just clean, mobile-first code engineered for speed, ownership, and real business results.",
+  "primaryCtaLabel": "Start a project on WhatsApp",
+  "primaryCtaMessage": "Hi Jhonatan, I'm interested in getting a quote for a website. Could you share more details?",
+  "secondaryCtaLabel": "View selected projects",
+  "secondaryCtaHref": "#proyectos",
+  "badges": [
+    {
+      "title": "1–2 week delivery",
+      "subtitle": "Clear milestones, met on time."
+    },
+    {
+      "title": "100% ownership",
+      "subtitle": "Domain, hosting, and code are yours."
+    },
+    {
+      "title": "Direct communication",
+      "subtitle": "Work directly with the developer."
+    }
+  ],
+  "sceneCaption": "Real-time 3D experience built with Three.js · PBR rendering with no external images"
+}

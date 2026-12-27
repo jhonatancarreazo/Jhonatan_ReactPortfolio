@@ -1,0 +1,89 @@
+{
+  "items": [
+    {
+      "clientNeed": "Build a trustworthy, professional web presence for a US-based service company with bilingual support (EN/ES), clear licensing/insurance credibility, and a fast path to request quotes.",
+      "liveUrl": "https://jhonatancarreazo.github.io/moon-windows/moon-windows-v2/",
+      "filterGroup": "negocio",
+      "imageSrc": "/assets/images/preview_moon_windows_cleaning_services.png",
+      "technologies": [
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "i18n (Bilingual EN/ES)",
+        "Vite",
+        "Mobile-First"
+      ],
+      "githubUrl": "",
+      "demoNote": "Focused on internationalization, B2C/B2B conversion, and optimized media loading.",
+      "title": "Moon Window Cleaning Services",
+      "solution": "Built a fast, intuitive site featuring a live language switcher, an interactive \"Get a Quote\" form, a structured catalog of 11+ services, Google reviews integration, and direct WhatsApp contact.",
+      "type": "Proyecto Real",
+      "id": "moon-window-cleaning",
+      "description": "High-performance bilingual landing page for a residential and commercial window cleaning company serving Maryland, Virginia, and Washington, D.C., engineered to generate direct quote requests.",
+      "category": "Local Services & International Business"
+    },
+    {
+      "clientNeed": "Create a clean, intuitive digital portfolio to showcase visual content and connect directly with brands looking for authentic UGC marketing.",
+      "liveUrl": "https://gisecassiani.vercel.app/",
+      "filterGroup": "marca",
+      "imageSrc": "/assets/images/preview_portafolio_ugc_gise_cassiani.png",
+      "technologies": [
+        "React",
+        "Modern CSS",
+        "Editorial Typography",
+        "Responsive Layout",
+        "Mobile-First"
+      ],
+      "githubUrl": "",
+      "demoNote": "Focused on brand authority, visual polish, and smooth reading flow.",
+      "title": "Gise Cassiani — UGC Portfolio",
+      "solution": "Designed a responsive layout with a warm, organic color palette, embedded video players, highlighted conversion metrics, and frictionless contact buttons.",
+      "type": "Proyecto Real",
+      "id": "gise-cassiani",
+      "description": "Portfolio website for a UGC content creator, built to showcase demo videos, campaign performance highlights, and connect directly with commercial brands.",
+      "category": "Personal Brand & UGC"
+    },
+    {
+      "clientNeed": "Many restaurants and local shops lose up to 30% of every order to third-party delivery apps. They need a fast, direct ordering catalog without commissions.",
+      "liveUrl": "",
+      "filterGroup": "catalogo",
+      "imageSrc": "/assets/images/preview_digital_catalog_1792873608421.jpg",
+      "technologies": [
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "WhatsApp Deep Link",
+        "State Store"
+      ],
+      "githubUrl": "",
+      "demoNote": "Adaptable to any restaurant or retail shop; demo prices shown in COP.",
+      "title": "Aroma y Tradición — Interactive Catalog",
+      "solution": "Lightweight architecture that lets customers browse menu items, build an order cart in real time, and generate a pre-formatted summary with items and delivery address ready to send.",
+      "type": "Demostración de Alto Rendimiento",
+      "id": "aroma-tradicion",
+      "description": "Interactive digital menu with live cart building and formatted order checkout sent straight to WhatsApp—zero marketplace commissions.",
+      "category": "Food & Digital Ordering"
+    },
+    {
+      "clientNeed": "Hardware store Línea Blanca M&M (Cartagena, Colombia) needed to replace manual tracking of sales, quotes, and inventory with a fast, offline-first desktop tool with no recurring fees—covering layaway plans (accounts receivable), supplier costs, delivery/installation add-ons, and quick counter invoicing.",
+      "filterGroup": "negocio",
+      "imageSrc": "/assets/images/pos-linea-blanca-mm.png",
+      "technologies": [
+        "Electron",
+        "React",
+        "SQLite",
+        "Vite",
+        "IPC (Node.js)",
+        "USB Thermal Printing",
+        "electron-builder"
+      ],
+      "demoNote": "Internal point-of-sale desktop software (no public demo available to protect client data).",
+      "title": "POS & Inventory System — Línea Blanca M&M",
+      "solution": "Built an offline desktop application with React, Vite, Electron, and a local SQLite database connected via Node.js IPC, packaged with electron-builder. Includes role-based admin login, sales and quote modules with auto-saved customers, quick delivery/installation charges, direct USB thermal receipt printing, and cash drawer triggering. Also manages 200+ inventory items with units of measure, low-stock alerts, profit/margin calculations, returns and exchanges, suppliers, layaway plans (accounts receivable), cash register closing, and reporting.",
+      "type": "Proyecto Real",
+      "id": "pos-linea-blanca-mm",
+      "description": "Custom desktop point-of-sale and inventory management system built for hardware store Línea Blanca M&M. Handles sales, quotes, margin-aware inventory, layaway tracking, cash closing, and direct USB thermal printing with zero internet dependency or monthly subscriptions.",
+      "category": "Desktop Software / POS"
+    }
+  ]
+}

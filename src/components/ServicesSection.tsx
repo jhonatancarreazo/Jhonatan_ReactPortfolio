@@ -2,10 +2,11 @@ import React from 'react';
 import { ArrowUpRight, Check, Zap, Globe, ShoppingBag, Clock } from 'lucide-react';
 import { Service } from '../types';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
-import servicesData from '../data/services.json' with { type: 'json' };
+import { getContent, type Lang } from '../i18n';
 
 interface ServicesSectionProps {
   currentPhone: string;
+  lang?: Lang;
 }
 
 const renderServiceIcon = (icon?: Service['icon']) => {
@@ -14,11 +15,18 @@ const renderServiceIcon = (icon?: Service['icon']) => {
   return <Zap className="w-5 h-5" />;
 };
 
-export const ServicesSection: React.FC<ServicesSectionProps> = ({ currentPhone }) => {
-  const services: Service[] = servicesData.items as Service[];
+export const ServicesSection: React.FC<ServicesSectionProps> = ({
+  currentPhone,
+  lang = 'es',
+}) => {
+  const isEn = lang === 'en';
+  const { services: servicesData } = getContent(lang);
+  const services = servicesData.items as unknown as Service[];
 
   const handleServiceQuote = (serviceName: string) => {
-    const text = `Hola Jhonatan, me interesa cotizar el servicio de "${serviceName}" para mi negocio. ¿Podemos conversar sobre tiempos y detalles?`;
+    const text = isEn
+      ? `Hi Jhonatan, I'm interested in a quote for "${serviceName}". Could we discuss scope and timeline?`
+      : `Hola Jhonatan, me interesa cotizar el servicio de "${serviceName}" para mi negocio. ¿Podemos conversar sobre tiempos y detalles?`;
     const url = buildWhatsAppUrl(text, currentPhone);
     window.open(url, '_blank', 'noopener,noreferrer');
   };
@@ -29,13 +37,17 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ currentPhone }
         {/* Section Header */}
         <div className="max-w-2xl mx-auto text-center mb-16">
           <div className="text-xs font-semibold uppercase tracking-wider text-emerald-400 mb-2">
-            Servicios Especializados
+            {isEn ? 'Core Services' : 'Servicios Especializados'}
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight text-balance">
-            Soluciones web enfocadas en resultados reales para tu negocio
+            {isEn
+              ? 'Web solutions focused on real business outcomes'
+              : 'Soluciones web enfocadas en resultados reales para tu negocio'}
           </h2>
           <p className="mt-4 text-base text-slate-300 leading-relaxed">
-            Sin código innecesario ni plantillas pesadas. Construyo herramientas comerciales que te ayudan a vender más y proyectar solidez frente a tu competencia.
+            {isEn
+              ? 'No unnecessary bloat or heavy templates. I build fast, dependable digital assets that help you convert visitors and stand out online.'
+              : 'Sin código innecesario ni plantillas pesadas. Construyo herramientas comerciales que te ayudan a vender más y proyectar solidez frente a tu competencia.'}
           </p>
         </div>
 
@@ -55,7 +67,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ currentPhone }
               >
                 {isFeatured && (
                   <div className="absolute -top-3.5 left-8 px-3 py-0.5 rounded-full bg-emerald-500 text-slate-950 text-[11px] font-bold uppercase tracking-wider">
-                    Más Solicitado
+                    {isEn ? 'Most Popular' : 'Más Solicitado'}
                   </div>
                 )}
 
@@ -79,7 +91,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ currentPhone }
 
                   <div className="space-y-3 pt-4 border-t border-slate-800">
                     <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                      ¿Qué incluye el proyecto?
+                      {isEn ? "What's included?" : '¿Qué incluye el proyecto?'}
                     </div>
                     <ul className="space-y-2.5">
                       {service.deliverables.map((item, i) => (
@@ -92,7 +104,9 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ currentPhone }
                   </div>
 
                   <div className="mt-6 p-3.5 rounded-xl bg-slate-950/60 border border-slate-800/80 text-xs">
-                    <span className="text-slate-400 block font-medium mb-1">Ideal para:</span>
+                    <span className="text-slate-400 block font-medium mb-1">
+                      {isEn ? 'Ideal for:' : 'Ideal para:'}
+                    </span>
                     <span className="text-slate-200">{service.idealFor}</span>
                   </div>
                 </div>
@@ -101,7 +115,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ currentPhone }
                   <div className="flex items-center justify-between text-xs text-slate-400">
                     <span className="flex items-center gap-1.5">
                       <Clock className="w-3.5 h-3.5 text-slate-500" />
-                      <span>Tiempo estimado:</span>
+                      <span>{isEn ? 'Estimated timeline:' : 'Tiempo estimado:'}</span>
                     </span>
                     <span className="font-medium text-slate-200">{service.estimatedTime}</span>
                   </div>
@@ -114,7 +128,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ currentPhone }
                         : 'bg-slate-800 hover:bg-slate-700 text-white'
                     }`}
                   >
-                    <span>Cotizar este servicio</span>
+                    <span>{isEn ? 'Request a quote' : 'Cotizar este servicio'}</span>
                     <ArrowUpRight className="w-4 h-4" />
                   </button>
                 </div>

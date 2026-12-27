@@ -1,0 +1,25 @@
+{
+  "disponibleEmpleo": true,
+  "etiqueta": "Open to Opportunities · Remote (UTC-5) or Cartagena",
+  "titulo": "Looking for a detail-oriented frontend developer for your team?",
+  "resumen": "Alongside freelance web development, I'm open to full-time, part-time, or contract opportunities in frontend/web development, application support, automation, and technical roles where clean, maintainable code and reliability matter.",
+  "puntos": [
+    {
+      "titulo": "What I bring today",
+      "detalle": "React, TypeScript, Vite, Tailwind CSS, JavaScript, and semantic HTML; desktop apps with Electron + SQLite (IPC); cloud deploys on Netlify, Vercel, and Firebase; and clean Git/GitHub workflows."
+    },
+    {
+      "titulo": "Education",
+      "detalle": "Currently pursuing a B.S. in Systems Engineering at UNAD (CCAV Cartagena). Technical Degree in Industrial Instrumentation, plus Web Development & React certification from Coderhouse."
+    },
+    {
+      "titulo": "Transferable experience",
+      "detalle": "7+ years in the industrial sector (Tenaris Tubo Caribe, 2017–2024), inspecting 400–500 parts per shift under strict quality-control and traceability standards."
+    }
+  ],
+  "cvUrl": "",
+  "email": "jhonatan.carreazoa@gmail.com",
+  "linkedinUrl": "https://www.linkedin.com/in/jhonatancarreazo/",
+  "githubUrl": "https://github.com/jhonatancarreazo",
+  "whatsappMensaje": "Hi Jhonatan, I came across your portfolio and would like to talk about a remote role or technical opportunity."
+}

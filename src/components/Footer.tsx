@@ -1,13 +1,16 @@
 import React from 'react';
 import { Mail, Globe, ArrowUp, ArrowUpRight } from 'lucide-react';
-import siteData from '../data/site.json' with { type: 'json' };
-import careerData from '../data/career.json' with { type: 'json' };
+import { getContent, type Lang } from '../i18n';
 
 interface FooterProps {
   currentPhone: string;
+  lang?: Lang;
 }
 
-export const Footer: React.FC<FooterProps> = () => {
+export const Footer: React.FC<FooterProps> = ({ lang = 'es' }) => {
+  const isEn = lang === 'en';
+  const { site: siteData, career: careerData } = getContent(lang);
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -35,24 +38,56 @@ export const Footer: React.FC<FooterProps> = () => {
 
           {/* Links */}
           <div className="flex flex-wrap items-center justify-center gap-6 text-slate-400">
-            <a href="#servicios" className="hover:text-white transition-colors">Servicios</a>
-            <a href="#proyectos" className="hover:text-white transition-colors">Proyectos</a>
-            <a href="#sobre-mi" className="hover:text-white transition-colors">Sobre mí</a>
-            <a href="#proceso" className="hover:text-white transition-colors">Proceso</a>
-            <a href="#faq" className="hover:text-white transition-colors">Preguntas</a>
-            <a href="#cotizador" className="hover:text-white transition-colors">Cotizador</a>
+            <a href="#servicios" className="hover:text-white transition-colors">
+              {isEn ? 'Services' : 'Servicios'}
+            </a>
+            <a href="#proyectos" className="hover:text-white transition-colors">
+              {isEn ? 'Projects' : 'Proyectos'}
+            </a>
+            <a href="#sobre-mi" className="hover:text-white transition-colors">
+              {isEn ? 'About' : 'Sobre mí'}
+            </a>
+            <a href="#proceso" className="hover:text-white transition-colors">
+              {isEn ? 'Process' : 'Proceso'}
+            </a>
+            <a href="#faq" className="hover:text-white transition-colors">
+              {isEn ? 'FAQ' : 'Preguntas'}
+            </a>
+            <a href="#cotizador" className="hover:text-white transition-colors">
+              {isEn ? 'Quote' : 'Cotizador'}
+            </a>
             {careerData.disponibleEmpleo && (
-              <a href="#empleo" className="hover:text-white transition-colors">Empleo</a>
+              <a href="#empleo" className="hover:text-white transition-colors">
+                {isEn ? 'Career' : 'Empleo'}
+              </a>
             )}
           </div>
 
-          {/* Back to top */}
-          <div>
+          {/* Language toggle & Back to top */}
+          <div className="flex items-center gap-3">
+            <div className="inline-flex items-center gap-1 text-[11px] font-semibold">
+              <a
+                href="/"
+                hrefLang="es-CO"
+                className={lang === 'es' ? 'text-emerald-400' : 'text-slate-500 hover:text-white transition-colors'}
+              >
+                ES
+              </a>
+              <span aria-hidden="true" className="text-slate-700">|</span>
+              <a
+                href="/en/"
+                hrefLang="en"
+                className={lang === 'en' ? 'text-emerald-400' : 'text-slate-500 hover:text-white transition-colors'}
+              >
+                EN
+              </a>
+            </div>
+
             <button
               onClick={scrollToTop}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white transition-colors border border-slate-800"
             >
-              <span>Subir</span>
+              <span>{isEn ? 'Back to top' : 'Subir'}</span>
               <ArrowUp className="w-3.5 h-3.5" />
             </button>
           </div>
@@ -61,7 +96,8 @@ export const Footer: React.FC<FooterProps> = () => {
         {/* Bottom row */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left text-slate-400">
           <div>
-            &copy; {currentYear} {siteData.brandName}. Todos los derechos reservados.
+            &copy; {currentYear} {siteData.brandName}.{' '}
+            {isEn ? 'All rights reserved.' : 'Todos los derechos reservados.'}
           </div>
           <div className="flex flex-wrap items-center justify-center gap-4">
             {email && (

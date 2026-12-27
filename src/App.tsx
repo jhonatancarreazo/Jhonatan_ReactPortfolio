@@ -12,33 +12,41 @@ import { Footer } from './components/Footer';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { DEFAULT_WHATSAPP_NUMBER } from './utils/whatsapp';
 import { CareerSection } from './components/CareerSection';
+import type { Lang } from './i18n';
 
-export default function App() {
+interface AppProps {
+  lang?: Lang;
+}
+
+export default function App({ lang = 'es' }: AppProps) {
   const [currentPhone] = useState<string>(DEFAULT_WHATSAPP_NUMBER);
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-emerald-500/30 selection:text-emerald-200">
+    <div
+      data-lang={lang}
+      className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-emerald-500/30 selection:text-emerald-200"
+    >
       {/* Main Top Navigation */}
-      <Navbar currentPhone={currentPhone} />
+      <Navbar currentPhone={currentPhone} lang={lang} />
 
       {/* Main Content Sections */}
       <main className="flex-1">
-        <Hero currentPhone={currentPhone} />
-        <ServicesSection currentPhone={currentPhone} />
-        <ProjectsSection />
-        <AboutSection currentPhone={currentPhone} />
-        <ProcessSection />
-        <QuoteCalculator currentPhone={currentPhone} />
-        <FaqSection currentPhone={currentPhone} />
-        <CareerSection currentPhone={currentPhone} />
-        <CtaFinalSection currentPhone={currentPhone} />
+        <Hero currentPhone={currentPhone} lang={lang} />
+        <ServicesSection currentPhone={currentPhone} lang={lang} />
+        <ProjectsSection lang={lang} />
+        <AboutSection currentPhone={currentPhone} lang={lang} />
+        <ProcessSection lang={lang} />
+        <QuoteCalculator currentPhone={currentPhone} lang={lang} />
+        <FaqSection currentPhone={currentPhone} lang={lang} />
+        <CareerSection currentPhone={currentPhone} lang={lang} />
+        <CtaFinalSection currentPhone={currentPhone} lang={lang} />
       </main>
 
       {/* Footer */}
-      <Footer currentPhone={currentPhone} />
+      <Footer currentPhone={currentPhone} lang={lang} />
 
       {/* Floating Instant WhatsApp Button */}
-      <FloatingWhatsApp currentPhone={currentPhone} />
+      <FloatingWhatsApp currentPhone={currentPhone} lang={lang} />
     </div>
   );
 }

@@ -1,0 +1,50 @@
+{
+  "kicker": "Clarity, Reliability & Technical Rigor",
+  "headline": "Hi, I'm Jhonatan Carreazo. I build web software with engineering discipline and business focus.",
+  "paragraphs": [
+    "I'm a Frontend Developer based in Cartagena de Indias, Colombia (UTC-5, aligned with US & Canada business hours). My background combines modern web engineering with over seven years in a demanding industrial environment.",
+    "Industry taught me three essentials: precision, structured workflows, and meeting deadlines. I bring that same mindset to every build—no messy code or bloated generic templates, just fast, dependable web experiences that load smoothly on any device.",
+    "Whether partnering directly with business owners or supporting a software team, I communicate clearly, keep documentation tight, and deliver maintainable code with full transparency on scope and timelines."
+  ],
+  "guarantees": [
+    {
+      "title": "No lock-in or surprises",
+      "description": "Your domain, hosting, and source code stay registered under your name. You own the entire digital asset."
+    },
+    {
+      "title": "Mobile-first performance",
+      "description": "Most web visits start on a phone. Every interface is built and tested to look sharp and load fast across screen sizes."
+    }
+  ],
+  "ctaLabel": "Chat directly with Jhonatan",
+  "ctaMessage": "Hi Jhonatan, I read about your background and would like to discuss a project or collaboration.",
+  "skillsTitle": "Proven Technical Stack",
+  "skills": [
+    {
+      "name": "HTML5 & Web Semantics",
+      "desc": "Clean, accessible markup structured for SEO and screen readers"
+    },
+    {
+      "name": "CSS3, Tailwind & Bootstrap",
+      "desc": "Responsive layouts with crisp spacing and zero mobile overflow"
+    },
+    {
+      "name": "JavaScript, TypeScript & React",
+      "desc": "Interactive UIs, live catalogs, and modular components powered by Vite"
+    },
+    {
+      "name": "Git, GitHub & Cloud Deploys",
+      "desc": "Version control, CI deploys on Netlify, Vercel, and Firebase Hosting"
+    },
+    {
+      "name": "Electron & SQLite (Desktop)",
+      "desc": "Offline-first POS and inventory software with Node.js IPC communication"
+    },
+    {
+      "name": "Lead & Conversion Flows",
+      "desc": "Structured quote forms, multilingual SEO, and direct WhatsApp/email funnels"
+    }
+  ],
+  "footnoteTitle": "Industrial Rigor Applied to Software",
+  "footnoteDesc": "Quality assurance and traceability standards inspired by industrial engineering workflows."
+}

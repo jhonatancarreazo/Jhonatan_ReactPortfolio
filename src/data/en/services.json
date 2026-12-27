@@ -1,0 +1,58 @@
+{
+  "items": [
+    {
+      "id": "landing-pages",
+      "number": "01",
+      "icon": "zap",
+      "featured": true,
+      "title": "High-Conversion Landing Pages",
+      "shortDesc": "Focused single-page websites engineered to present your offer clearly and turn paid or organic traffic into qualified leads.",
+      "deliverables": [
+        "Custom, 100% mobile-first responsive visual design",
+        "Clear calls to action wired to email, quote forms, or WhatsApp",
+        "Value proposition, social proof, benefits, and FAQ architecture",
+        "Performance-tuned loading for mobile connections",
+        "Google Analytics and ad pixel setup when running campaigns"
+      ],
+      "idealFor": "Service launches, independent consultants, promotions, and Google/Meta Ads campaigns.",
+      "estimatedTime": "5–8 business days",
+      "startingAtCop": "Transparent flat-rate quote"
+    },
+    {
+      "id": "sitios-corporativos",
+      "number": "02",
+      "icon": "globe",
+      "featured": false,
+      "title": "Business Websites & Portfolios",
+      "shortDesc": "Credible, fast websites designed to build trust, rank on Google, and help service businesses or teams win higher-value clients.",
+      "deliverables": [
+        "Multi-section or multi-page structure (Home, Services, About, Contact)",
+        "Validated contact forms and direct messaging options",
+        "Location map integration and Google Business Profile readiness",
+        "Technical SEO foundation: metadata, schema markup, sitemap, and Core Web Vitals",
+        "Guidance to keep your domain and hosting 100% under your ownership"
+      ],
+      "idealFor": "Clinics, consulting practices, legal/accounting firms, local US/international service providers, and creative brands.",
+      "estimatedTime": "10–14 business days",
+      "startingAtCop": "Custom modular scope"
+    },
+    {
+      "id": "catalogos-whatsapp",
+      "number": "03",
+      "icon": "bag",
+      "featured": false,
+      "title": "Lightweight Digital Catalogs",
+      "shortDesc": "Showcase products, menus, or services with clear pricing. Customers build their order in seconds and send it directly to you—zero marketplace fees.",
+      "deliverables": [
+        "Visual storefront with photos, descriptions, and pricing in your currency",
+        "Quantity selector and lightweight live order cart",
+        "One-tap formatted order summary sent directly to WhatsApp or email",
+        "Easy-to-update data structure or CMS so you control prices yourself",
+        "Zero monthly sales commissions or middlemen"
+      ],
+      "idealFor": "Restaurants, bakeries, boutiques, distributors, and independent retailers.",
+      "estimatedTime": "7–12 business days",
+      "startingAtCop": "Zero per-order commissions"
+    }
+  ]
+}
