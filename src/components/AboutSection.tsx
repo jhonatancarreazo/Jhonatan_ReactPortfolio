@@ -1,13 +1,16 @@
 import React from 'react';
 import { ShieldCheck, Smartphone, MessageCircle, Code2, Cpu } from 'lucide-react';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
-import aboutData from '../data/about.json' with { type: 'json' };
+import { getContent, type Lang } from '../i18n';
 
 interface AboutSectionProps {
   currentPhone: string;
+  lang?: Lang;
 }
 
-export const AboutSection: React.FC<AboutSectionProps> = ({ currentPhone }) => {
+export const AboutSection: React.FC<AboutSectionProps> = ({ currentPhone, lang = 'es' }) => {
+  const { about: aboutData } = getContent(lang);
+
   const handleContact = () => {
     const url = buildWhatsAppUrl(aboutData.ctaMessage, currentPhone);
     window.open(url, '_blank', 'noopener,noreferrer');

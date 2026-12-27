@@ -1,14 +1,18 @@
 import React from 'react';
 import { ArrowUpRight, MessageSquare, ShieldCheck, Check, Clock } from 'lucide-react';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
-import siteData from '../data/site.json' with { type: 'json' };
+import { getContent, type Lang } from '../i18n';
 
 interface CtaFinalSectionProps {
   currentPhone: string;
+  lang?: Lang;
 }
 
-export const CtaFinalSection: React.FC<CtaFinalSectionProps> = ({ currentPhone }) => {
-  const { availability } = siteData;
+export const CtaFinalSection: React.FC<CtaFinalSectionProps> = ({
+  currentPhone,
+  lang = 'es',
+}) => {
+  const { availability } = getContent(lang).site;
 
   const handleFinalClick = () => {
     const url = buildWhatsAppUrl(availability.whatsappMessage, currentPhone);

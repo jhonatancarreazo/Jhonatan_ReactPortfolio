@@ -1,13 +1,24 @@
 import React, { useState } from 'react';
 import { ExternalLink, ArrowUpRight, X, Code2 } from 'lucide-react';
 import { Project } from '../types';
-import projectsData from '../data/projects.json' with { type: 'json' };
+import { getContent, type Lang } from '../i18n';
 
-export const ProjectsSection: React.FC = () => {
+interface ProjectsSectionProps {
+  lang?: Lang;
+}
+
+const getProjectTypeLabel = (type: Project['type'], lang: Lang): string => {
+  if (lang === 'es') return type;
+  return type === 'Proyecto Real' ? 'Real Project' : 'High-Performance Demo';
+};
+
+export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ lang = 'es' }) => {
+  const isEn = lang === 'en';
   const [selectedFilter, setSelectedFilter] = useState<'all' | 'negocio' | 'marca' | 'catalogo'>('all');
   const [activeProjectModal, setActiveProjectModal] = useState<Project | null>(null);
 
-  const projects: Project[] = projectsData.items as Project[];
+  const { projects: projectsData } = getContent(lang);
+  const projects = projectsData.items as unknown as Project[];
 
   const filteredProjects = projects.filter((p) => {
     if (selectedFilter === 'all') return true;
@@ -21,13 +32,17 @@ export const ProjectsSection: React.FC = () => {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl">
             <div className="text-xs font-semibold uppercase tracking-wider text-emerald-400 mb-2">
-              Portafolio y Casos de Estudio
+              {isEn ? 'Portfolio & Case Studies' : 'Portafolio y Casos de Estudio'}
             </div>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-              Trabajo real y demostraciones funcionales
+              {isEn
+                ? 'Real client work and functional demos'
+                : 'Trabajo real y demostraciones funcionales'}
             </h2>
             <p className="mt-3 text-slate-300 text-sm sm:text-base leading-relaxed">
-              Presento mis capacidades con honestidad: proyectos desarrollados para clientes reales y prototipos comerciales de alto rendimiento que puedes probar tú mismo.
+              {isEn
+                ? 'An honest showcase of my work: production projects built for real clients alongside high-performance demos you can explore.'
+                : 'Presento mis capacidades con honestidad: proyectos desarrollados para clientes reales y prototipos comerciales de alto rendimiento que puedes probar tú mismo.'}
             </p>
           </div>
 
@@ -41,7 +56,7 @@ export const ProjectsSection: React.FC = () => {
                   : 'text-slate-400 hover:text-white'
               }`}
             >
-              Todos ({projects.length})
+              {isEn ? `All (${projects.length})` : `Todos (${projects.length})`}
             </button>
             <button
               onClick={() => setSelectedFilter('negocio')}
@@ -51,7 +66,7 @@ export const ProjectsSection: React.FC = () => {
                   : 'text-slate-400 hover:text-white'
               }`}
             >
-              Negocios Locales
+              {isEn ? 'Business & Local' : 'Negocios Locales'}
             </button>
             <button
               onClick={() => setSelectedFilter('marca')}
@@ -61,7 +76,7 @@ export const ProjectsSection: React.FC = () => {
                   : 'text-slate-400 hover:text-white'
               }`}
             >
-              Marca Personal
+              {isEn ? 'Personal Brand' : 'Marca Personal'}
             </button>
             <button
               onClick={() => setSelectedFilter('catalogo')}
@@ -71,7 +86,7 @@ export const ProjectsSection: React.FC = () => {
                   : 'text-slate-400 hover:text-white'
               }`}
             >
-              Catálogos WhatsApp
+              {isEn ? 'Digital Catalogs' : 'Catálogos WhatsApp'}
             </button>
           </div>
         </div>
@@ -94,7 +109,7 @@ export const ProjectsSection: React.FC = () => {
 
                 <div className="absolute top-3 right-3 px-2.5 py-1 rounded bg-slate-950/80 backdrop-blur-sm border border-slate-700/80 text-[11px] font-medium text-emerald-300 flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                  <span>{project.type}</span>
+                  <span>{getProjectTypeLabel(project.type, lang)}</span>
                 </div>
               </div>
 
@@ -104,7 +119,7 @@ export const ProjectsSection: React.FC = () => {
                   <div className="flex items-center gap-2 text-xs text-slate-400 mb-2">
                     <span className="text-emerald-400 font-medium">{project.category}</span>
                     <span aria-hidden="true">·</span>
-                    <span>Optimizado Móvil</span>
+                    <span>{isEn ? 'Mobile-First' : 'Optimizado Móvil'}</span>
                   </div>
 
                   <h3 className="text-lg font-bold text-white mb-2 group-hover:text-emerald-300 transition-colors">
@@ -130,7 +145,7 @@ export const ProjectsSection: React.FC = () => {
                     onClick={() => setActiveProjectModal(project)}
                     className="text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition-colors flex items-center gap-1"
                   >
-                    <span>Ver detalles y solución</span>
+                    <span>{isEn ? 'View details & solution' : 'Ver detalles y solución'}</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </button>
 
@@ -140,7 +155,11 @@ export const ProjectsSection: React.FC = () => {
                         href={project.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label={`Código en GitHub de ${project.title}`}
+                        aria-label={
+                          isEn
+                            ? `GitHub code for ${project.title}`
+                            : `Código en GitHub de ${project.title}`
+                        }
                         className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition-colors"
                       >
                         <Code2 className="w-3.5 h-3.5" />
@@ -154,7 +173,7 @@ export const ProjectsSection: React.FC = () => {
                         rel="noopener noreferrer"
                         className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium flex items-center gap-1.5 transition-colors"
                       >
-                        <span>Abrir demo</span>
+                        <span>{isEn ? 'Live demo' : 'Abrir demo'}</span>
                         <ExternalLink className="w-3 h-3 text-slate-400" />
                       </a>
                     ) : (
@@ -163,7 +182,7 @@ export const ProjectsSection: React.FC = () => {
                           onClick={() => setActiveProjectModal(project)}
                           className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium flex items-center gap-1.5 transition-colors"
                         >
-                          <span>Explorar</span>
+                          <span>{isEn ? 'Explore' : 'Explorar'}</span>
                         </button>
                       )
                     )}
@@ -177,13 +196,18 @@ export const ProjectsSection: React.FC = () => {
 
       {/* Case Study Modal */}
       {activeProjectModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-fade-in">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={activeProjectModal.title}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-fade-in"
+        >
           <div className="relative w-full max-w-2xl bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
             {/* Modal Header */}
             <div className="p-6 border-b border-slate-800 flex items-center justify-between">
               <div>
                 <span className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
-                  {activeProjectModal.category} · {activeProjectModal.type}
+                  {activeProjectModal.category} · {getProjectTypeLabel(activeProjectModal.type, lang)}
                 </span>
                 <h3 className="text-xl font-bold text-white mt-1">
                   {activeProjectModal.title}
@@ -191,6 +215,7 @@ export const ProjectsSection: React.FC = () => {
               </div>
               <button
                 onClick={() => setActiveProjectModal(null)}
+                aria-label={isEn ? 'Close modal' : 'Cerrar modal'}
                 className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"
               >
                 <X className="w-5 h-5" />
@@ -210,7 +235,7 @@ export const ProjectsSection: React.FC = () => {
               <div>
                 <h4 className="text-white font-semibold mb-1 flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
-                  El Reto del Cliente / Negocio:
+                  {isEn ? 'The Client / Business Challenge:' : 'El Reto del Cliente / Negocio:'}
                 </h4>
                 <p className="text-slate-300 leading-relaxed text-xs sm:text-sm">
                   {activeProjectModal.clientNeed}
@@ -220,7 +245,7 @@ export const ProjectsSection: React.FC = () => {
               <div>
                 <h4 className="text-white font-semibold mb-1 flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                  La Solución Implementada:
+                  {isEn ? 'The Solution Built:' : 'La Solución Implementada:'}
                 </h4>
                 <p className="text-slate-300 leading-relaxed text-xs sm:text-sm">
                   {activeProjectModal.solution}
@@ -228,7 +253,9 @@ export const ProjectsSection: React.FC = () => {
               </div>
 
               <div>
-                <h4 className="text-white font-semibold mb-2">Tecnologías y Enfoque:</h4>
+                <h4 className="text-white font-semibold mb-2">
+                  {isEn ? 'Tech Stack & Approach:' : 'Tecnologías y Enfoque:'}
+                </h4>
                 <div className="flex flex-wrap gap-2">
                   {activeProjectModal.technologies.map((t, idx) => (
                     <span
@@ -264,7 +291,7 @@ export const ProjectsSection: React.FC = () => {
                     rel="noopener noreferrer"
                     className="px-3 py-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-semibold rounded-lg inline-flex items-center gap-1.5"
                   >
-                    <span>Ver demo</span>
+                    <span>{isEn ? 'View live demo' : 'Ver demo'}</span>
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 )}
@@ -272,7 +299,7 @@ export const ProjectsSection: React.FC = () => {
                   onClick={() => setActiveProjectModal(null)}
                   className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold rounded-lg"
                 >
-                  Cerrar
+                  {isEn ? 'Close' : 'Cerrar'}
                 </button>
               </div>
             </div>

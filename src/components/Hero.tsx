@@ -2,13 +2,16 @@ import React from 'react';
 import { ArrowUpRight, CheckCircle2, MessageSquare } from 'lucide-react';
 import { ThreeDeviceScene } from './ThreeDeviceScene';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
-import heroData from '../data/hero.json' with { type: 'json' };
+import { getContent, type Lang } from '../i18n';
 
 interface HeroProps {
   currentPhone: string;
+  lang?: Lang;
 }
 
-export const Hero: React.FC<HeroProps> = ({ currentPhone }) => {
+export const Hero: React.FC<HeroProps> = ({ currentPhone, lang = 'es' }) => {
+  const { hero: heroData } = getContent(lang);
+
   const handleQuoteClick = () => {
     const url = buildWhatsAppUrl(heroData.primaryCtaMessage, currentPhone);
     window.open(url, '_blank', 'noopener,noreferrer');
@@ -75,7 +78,7 @@ export const Hero: React.FC<HeroProps> = ({ currentPhone }) => {
 
           {/* Right Column: Interactive 3D WebGL Device Scene */}
           <div className="lg:col-span-6 flex flex-col justify-center">
-            <ThreeDeviceScene />
+            <ThreeDeviceScene lang={lang} />
             <div className="mt-2 text-center lg:text-right">
               <span className="text-[11px] text-slate-500">
                 {heroData.sceneCaption}

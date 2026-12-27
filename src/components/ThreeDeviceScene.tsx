@@ -3,8 +3,14 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { Eye, RotateCw, Sun, Moon, Layers, ChevronDown, ChevronUp } from 'lucide-react';
+import type { Lang } from '../i18n';
 
-export const ThreeDeviceScene: React.FC = () => {
+interface ThreeDeviceSceneProps {
+  lang?: Lang;
+}
+
+export const ThreeDeviceScene: React.FC<ThreeDeviceSceneProps> = ({ lang = 'es' }) => {
+  const isEn = lang === 'en';
   const mountRef = useRef<HTMLDivElement>(null);
   const [isWireframe, setIsWireframe] = useState(false);
   const [isNightMode, setIsNightMode] = useState(false);
@@ -58,7 +64,7 @@ export const ThreeDeviceScene: React.FC = () => {
 
       ctx.fillStyle = '#94a3b8';
       ctx.font = '14px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText('https://tunegocio.com.co (Carga ultrarrápida)', 125, 31);
+      ctx.fillText(isEn ? 'https://yourbusiness.com (Ultra-fast load)' : 'https://tunegocio.com.co (Carga ultrarrápida)', 125, 31);
 
       // Lighthouse score badge on top right
       ctx.fillStyle = '#064e3b';
@@ -78,11 +84,11 @@ export const ThreeDeviceScene: React.FC = () => {
       // Title inside screen
       ctx.fillStyle = '#ffffff';
       ctx.font = 'bold 36px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText('Consultorio Odontológico del Caribe', 60, 130);
+      ctx.fillText(isEn ? 'Coastal Dental Studio' : 'Consultorio Odontológico del Caribe', 60, 130);
 
       ctx.fillStyle = '#94a3b8';
       ctx.font = '18px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText('Atención personalizada en Cartagena · Citas en línea directo al WhatsApp', 60, 175);
+      ctx.fillText(isEn ? 'Modern care · Online booking via WhatsApp or email' : 'Atención personalizada en Cartagena · Citas en línea directo al WhatsApp', 60, 175);
 
       // CTA button inside screen
       ctx.fillStyle = '#10b981';
@@ -90,7 +96,7 @@ export const ThreeDeviceScene: React.FC = () => {
       ctx.fill();
       ctx.fillStyle = '#022c22';
       ctx.font = 'bold 16px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText('Agendar por WhatsApp', 85, 245);
+      ctx.fillText(isEn ? 'Book via WhatsApp' : 'Agendar por WhatsApp', 85, 245);
 
       // Secondary button
       ctx.strokeStyle = '#475569';
@@ -98,18 +104,24 @@ export const ThreeDeviceScene: React.FC = () => {
       ctx.strokeRect(310, 215, 170, 48);
       ctx.fillStyle = '#ffffff';
       ctx.font = '500 15px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText('Ver Especialidades', 330, 245);
+      ctx.fillText(isEn ? 'View Services' : 'Ver Especialidades', 330, 245);
 
       // 3 Feature Cards
       const cardWidth = 280;
       const cardHeight = 220;
       const cardY = 360;
 
-      const services = [
-        { title: 'Ortodoncia Invisible', text: 'Tecnología estética y rápida.' },
-        { title: 'Diseño de Sonrisa', text: 'Resultados naturales garantizados.' },
-        { title: 'Urgencias 24/7', text: 'Respuesta inmediata por chat.' },
-      ];
+      const services = isEn
+        ? [
+            { title: 'Clear Aligners', text: 'Fast, discreet treatment.' },
+            { title: 'Smile Design', text: 'Natural, reliable results.' },
+            { title: 'Urgent Care 24/7', text: 'Direct reply via chat.' },
+          ]
+        : [
+            { title: 'Ortodoncia Invisible', text: 'Tecnología estética y rápida.' },
+            { title: 'Diseño de Sonrisa', text: 'Resultados naturales garantizados.' },
+            { title: 'Urgencias 24/7', text: 'Respuesta inmediata por chat.' },
+          ];
 
       services.forEach((srv, i) => {
         const x = 60 + i * 320;
@@ -143,25 +155,43 @@ export const ThreeDeviceScene: React.FC = () => {
 
       ctx.fillStyle = '#6b7280';
       ctx.font = '14px monospace';
-      ctx.fillText('App.tsx · TypeScript & React (Cartagena Web Stack)', 30, 28);
+      ctx.fillText(isEn ? 'App.tsx · TypeScript & React (Modern Web Stack)' : 'App.tsx · TypeScript & React (Cartagena Web Stack)', 30, 28);
 
-      const codeLines = [
-        '// Código limpio, modular y sin plantillas lentas',
-        'import React from "react";',
-        'import { WhatsAppConversionButton } from "./components";',
-        '',
-        'export const LandingCartagena = () => {',
-        '  const metrics = { fcp: "0.4s", lighthouse: 99, mobileOptimized: true };',
-        '  ',
-        '  return (',
-        '    <section className="hero-conversion">',
-        '      <h1>Tu negocio abierto las 24 horas</h1>',
-        '      <p>Convierte visitantes en clientes reales por WhatsApp</p>',
-        '      <WhatsAppConversionButton destination="57300..." />',
-        '    </section>',
-        '  );',
-        '};',
-      ];
+      const codeLines = isEn
+        ? [
+            '// Clean, modular code — zero bloated templates',
+            'import React from "react";',
+            'import { LeadConversionButton } from "./components";',
+            '',
+            'export const LandingHero = () => {',
+            '  const metrics = { fcp: "0.4s", lighthouse: 99, mobileReady: true };',
+            '  ',
+            '  return (',
+            '    <section className="hero-conversion">',
+            '      <h1>Your business open 24/7</h1>',
+            '      <p>Turn visitors into qualified leads effortlessly</p>',
+            '      <LeadConversionButton destination="whatsapp / email" />',
+            '    </section>',
+            '  );',
+            '};',
+          ]
+        : [
+            '// Código limpio, modular y sin plantillas lentas',
+            'import React from "react";',
+            'import { WhatsAppConversionButton } from "./components";',
+            '',
+            'export const LandingCartagena = () => {',
+            '  const metrics = { fcp: "0.4s", lighthouse: 99, mobileOptimized: true };',
+            '  ',
+            '  return (',
+            '    <section className="hero-conversion">',
+            '      <h1>Tu negocio abierto las 24 horas</h1>',
+            '      <p>Convierte visitantes en clientes reales por WhatsApp</p>',
+            '      <WhatsAppConversionButton destination="57300..." />',
+            '    </section>',
+            '  );',
+            '};',
+          ];
 
       ctx.font = '17px "JetBrains Mono", monospace';
       codeLines.forEach((line, index) => {
@@ -470,8 +500,8 @@ export const ThreeDeviceScene: React.FC = () => {
 
       {/* Floating subtle overlay badge: Top-Left (Anti-slop clean typography) */}
       <div className="absolute top-4 left-4 z-10 flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-800 text-xs text-slate-300">
-        <span className="font-semibold text-white">Simulador 3D:</span>
-        <span>Rendimiento Web Real</span>
+        <span className="font-semibold text-white">{isEn ? '3D Simulator:' : 'Simulador 3D:'}</span>
+        <span>{isEn ? 'Real Web Performance' : 'Rendimiento Web Real'}</span>
         <span className="text-slate-500">·</span>
         <span className="text-emerald-400">WebGL PBR</span>
       </div>
@@ -486,7 +516,7 @@ export const ThreeDeviceScene: React.FC = () => {
               : 'text-slate-400 hover:text-white'
           }`}
         >
-          Vista Web
+          {isEn ? 'Web View' : 'Vista Web'}
         </button>
         <button
           onClick={() => setActiveScreenTab('code')}
@@ -496,7 +526,7 @@ export const ThreeDeviceScene: React.FC = () => {
               : 'text-slate-400 hover:text-white'
           }`}
         >
-          Código React
+          {isEn ? 'React Code' : 'Código React'}
         </button>
       </div>
 
@@ -511,12 +541,12 @@ export const ThreeDeviceScene: React.FC = () => {
             {isDockCollapsed ? (
               <>
                 <ChevronUp className="w-3.5 h-3.5" />
-                <span>Mostrar controles 3D</span>
+                <span>{isEn ? 'Show 3D controls' : 'Mostrar controles 3D'}</span>
               </>
             ) : (
               <>
                 <ChevronDown className="w-3.5 h-3.5" />
-                <span>Modo silencioso</span>
+                <span>{isEn ? 'Hide controls' : 'Modo silencioso'}</span>
               </>
             )}
           </button>
@@ -525,7 +555,7 @@ export const ThreeDeviceScene: React.FC = () => {
         {/* The Dock Surface */}
         {!isDockCollapsed && (
           <div className="flex items-center justify-between gap-3 p-2.5 px-4 rounded-xl bg-slate-900/95 border border-slate-800 shadow-xl text-xs text-slate-300">
-            <span className="hidden sm:inline text-slate-400 font-medium">Inspeccionar modelo:</span>
+            <span className="hidden sm:inline text-slate-400 font-medium">{isEn ? 'Inspect model:' : 'Inspeccionar modelo:'}</span>
 
             <div className="flex items-center gap-2">
               <button
@@ -535,10 +565,10 @@ export const ThreeDeviceScene: React.FC = () => {
                     ? 'bg-sky-500/20 border-sky-400/50 text-sky-300'
                     : 'bg-slate-800/80 border-slate-700/60 text-slate-300 hover:text-white'
                 }`}
-                title="Alternar vista en malla de alambre"
+                title={isEn ? 'Toggle wireframe view' : 'Alternar vista en malla de alambre'}
               >
                 <Layers className="w-3.5 h-3.5" />
-                <span className="text-[11px]">Malla</span>
+                <span className="text-[11px]">{isEn ? 'Wireframe' : 'Malla'}</span>
               </button>
 
               <button
@@ -548,24 +578,24 @@ export const ThreeDeviceScene: React.FC = () => {
                     ? 'bg-indigo-500/20 border-indigo-400/50 text-indigo-300'
                     : 'bg-slate-800/80 border-slate-700/60 text-slate-300 hover:text-white'
                 }`}
-                title="Cambiar iluminación del estudio"
+                title={isEn ? 'Toggle studio lighting' : 'Cambiar iluminación del estudio'}
               >
                 {isNightMode ? <Moon className="w-3.5 h-3.5 text-indigo-300" /> : <Sun className="w-3.5 h-3.5 text-amber-300" />}
-                <span className="text-[11px]">{isNightMode ? 'Noche' : 'Día'}</span>
+                <span className="text-[11px]">{isNightMode ? (isEn ? 'Night' : 'Noche') : (isEn ? 'Day' : 'Día')}</span>
               </button>
 
               <button
                 onClick={handleResetCamera}
                 className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/60 text-slate-300 hover:text-white transition-colors"
-                title="Reiniciar ángulo de cámara"
+                title={isEn ? 'Reset camera angle' : 'Reiniciar ángulo de cámara'}
               >
                 <RotateCw className="w-3.5 h-3.5" />
-                <span className="text-[11px]">Reiniciar</span>
+                <span className="text-[11px]">{isEn ? 'Reset' : 'Reiniciar'}</span>
               </button>
             </div>
 
             <div className="text-[11px] text-slate-500 font-mono hidden md:block">
-              Arrastra para rotar · Scroll para zoom
+              {isEn ? 'Drag to rotate · Scroll to zoom' : 'Arrastra para rotar · Scroll para zoom'}
             </div>
           </div>
         )}

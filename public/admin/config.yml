@@ -205,3 +205,191 @@ collections:
               - { label: "Ideal para", name: "idealFor", widget: "text" }
               - { label: "Tiempo estimado", name: "estimatedTime", widget: "string" }
               - { label: "Referencia de inversión", name: "startingAtCop", widget: "string" }
+  - name: "configuracion_en"
+    label: "Sitio y textos (EN)"
+    format: "json"
+    files:
+      - name: "site_en"
+        label: "Contact, links & availability (EN)"
+        file: "src/data/en/site.json"
+        fields:
+          - { label: "Brand name", name: "brandName", widget: "string" }
+          - { label: "Brand suffix", name: "brandSuffix", widget: "string" }
+          - { label: "Location", name: "location", widget: "string" }
+          - { label: "WhatsApp (digits only, with country code)", name: "whatsappNumber", widget: "string" }
+          - { label: "Email (optional)", name: "email", widget: "string", required: false }
+          - { label: "GitHub URL (optional)", name: "githubUrl", widget: "string", required: false }
+          - { label: "LinkedIn URL (optional)", name: "linkedinUrl", widget: "string", required: false }
+          - { label: "Instagram URL (optional)", name: "instagramUrl", widget: "string", required: false }
+          - { label: "Footer tagline", name: "footerTagline", widget: "text" }
+          - label: "Availability & final CTA"
+            name: "availability"
+            widget: "object"
+            fields:
+              - { label: "Currently available", name: "isAvailable", widget: "boolean", default: true }
+              - { label: "Status badge", name: "badge", widget: "string" }
+              - { label: "Headline", name: "headline", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+              - { label: "Button label", name: "ctaLabel", widget: "string" }
+              - { label: "WhatsApp message", name: "whatsappMessage", widget: "text" }
+              - label: "Reassurance items"
+                name: "reassurance"
+                widget: "list"
+                field: { label: "Item", name: "item", widget: "string" }
+
+      - name: "hero_en"
+        label: "Hero (EN)"
+        file: "src/data/en/hero.json"
+        fields:
+          - { label: "Kicker", name: "kicker", widget: "string" }
+          - { label: "Headline (start)", name: "headlineStart", widget: "string" }
+          - { label: "Headline (gradient highlight)", name: "headlineHighlight", widget: "string" }
+          - { label: "Description", name: "description", widget: "text" }
+          - { label: "Primary CTA label", name: "primaryCtaLabel", widget: "string" }
+          - { label: "Primary CTA WhatsApp message", name: "primaryCtaMessage", widget: "text" }
+          - { label: "Secondary CTA label", name: "secondaryCtaLabel", widget: "string" }
+          - { label: "Secondary CTA link", name: "secondaryCtaHref", widget: "string" }
+          - label: "Trust badges (3 recommended)"
+            name: "badges"
+            widget: "list"
+            summary: "{{fields.title}}"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Subtitle", name: "subtitle", widget: "string" }
+          - { label: "3D scene caption", name: "sceneCaption", widget: "string" }
+
+      - name: "about_en"
+        label: "About (EN)"
+        file: "src/data/en/about.json"
+        fields:
+          - { label: "Kicker", name: "kicker", widget: "string" }
+          - { label: "Headline", name: "headline", widget: "string" }
+          - label: "Paragraphs"
+            name: "paragraphs"
+            widget: "list"
+            field: { label: "Paragraph", name: "text", widget: "text" }
+          - label: "Guarantees"
+            name: "guarantees"
+            widget: "list"
+            summary: "{{fields.title}}"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+          - { label: "CTA label", name: "ctaLabel", widget: "string" }
+          - { label: "WhatsApp message", name: "ctaMessage", widget: "text" }
+          - { label: "Skills title", name: "skillsTitle", widget: "string" }
+          - label: "Skills"
+            name: "skills"
+            widget: "list"
+            summary: "{{fields.name}}"
+            fields:
+              - { label: "Name", name: "name", widget: "string" }
+              - { label: "Description", name: "desc", widget: "string" }
+          - { label: "Footnote title", name: "footnoteTitle", widget: "string" }
+          - { label: "Footnote description", name: "footnoteDesc", widget: "text" }
+
+      - name: "career_en"
+        label: "Career & CV (EN)"
+        file: "src/data/en/career.json"
+        fields:
+          - { label: "Show career section", name: "disponibleEmpleo", widget: "boolean", default: true }
+          - { label: "Kicker", name: "etiqueta", widget: "string" }
+          - { label: "Title", name: "titulo", widget: "string" }
+          - { label: "Summary", name: "resumen", widget: "text" }
+          - label: "Key profile highlights"
+            name: "puntos"
+            widget: "list"
+            summary: "{{fields.titulo}}"
+            fields:
+              - { label: "Title", name: "titulo", widget: "string" }
+              - { label: "Detail", name: "detalle", widget: "text" }
+          - label: "Resume / CV (PDF)"
+            name: "cvUrl"
+            widget: "file"
+            required: false
+            choose_url: false
+            media_folder: "/public/cv"
+            public_folder: "/cv"
+            media_library:
+              config:
+                max_file_size: 5242880
+          - { label: "Professional email (optional)", name: "email", widget: "string", required: false }
+          - { label: "LinkedIn URL (optional)", name: "linkedinUrl", widget: "string", required: false }
+          - { label: "GitHub URL (optional)", name: "githubUrl", widget: "string", required: false }
+          - { label: "WhatsApp message", name: "whatsappMensaje", widget: "text", required: false }
+
+  - name: "catalogo_en"
+    label: "Proyectos y servicios (EN)"
+    format: "json"
+    files:
+      - name: "projects_en"
+        label: "Projects (EN)"
+        file: "src/data/en/projects.json"
+        fields:
+          - label: "Projects list"
+            name: "items"
+            label_singular: "Project"
+            widget: "list"
+            summary: "{{fields.title}} ({{fields.type}})"
+            fields:
+              - { label: "Unique ID", name: "id", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Visible category", name: "category", widget: "string" }
+              - label: "Filter tab"
+                name: "filterGroup"
+                widget: "select"
+                default: "negocio"
+                options:
+                  - { label: "Business / Local", value: "negocio" }
+                  - { label: "Personal Brand", value: "marca" }
+                  - { label: "Digital Catalogs", value: "catalogo" }
+                  - { label: "Other (All only)", value: "otro" }
+              - label: "Type"
+                name: "type"
+                widget: "select"
+                default: "Proyecto Real"
+                options:
+                  - { label: "Real Project", value: "Proyecto Real" }
+                  - { label: "High-Performance Demo", value: "Demostración de Alto Rendimiento" }
+              - { label: "Short description", name: "description", widget: "text" }
+              - { label: "Client need / challenge", name: "clientNeed", widget: "text" }
+              - { label: "Solution implemented", name: "solution", widget: "text" }
+              - label: "Technologies"
+                name: "technologies"
+                widget: "list"
+                field: { label: "Technology", name: "tech", widget: "string" }
+              - { label: "Preview image", name: "imageSrc", widget: "image" }
+              - { label: "Live URL (optional)", name: "liveUrl", widget: "string", required: false }
+              - { label: "GitHub URL (optional)", name: "githubUrl", widget: "string", required: false }
+              - { label: "Modal footnote (optional)", name: "demoNote", widget: "string", required: false }
+
+      - name: "services_en"
+        label: "Services (EN)"
+        file: "src/data/en/services.json"
+        fields:
+          - label: "Services list"
+            name: "items"
+            label_singular: "Service"
+            widget: "list"
+            summary: "{{fields.number}} — {{fields.title}}"
+            fields:
+              - { label: "Unique ID", name: "id", widget: "string" }
+              - { label: "Number", name: "number", widget: "string" }
+              - label: "Icon"
+                name: "icon"
+                widget: "select"
+                default: "zap"
+                options:
+                  - { label: "Bolt (Landing)", value: "zap" }
+                  - { label: "Globe (Business site)", value: "globe" }
+                  - { label: "Bag (Digital catalog)", value: "bag" }
+              - { label: "Featured (Most Popular)", name: "featured", widget: "boolean", default: false }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Short description", name: "shortDesc", widget: "text" }
+              - label: "Deliverables"
+                name: "deliverables"
+                widget: "list"
+                field: { label: "Deliverable", name: "item", widget: "string" }
+              - { label: "Ideal for", name: "idealFor", widget: "text" }
+              - { label: "Estimated timeline", name: "estimatedTime", widget: "string" }
+              - { label: "Pricing note", name: "startingAtCop", widget: "string" }

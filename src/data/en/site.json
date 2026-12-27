@@ -1,0 +1,24 @@
+{
+  "brandName": "Jhonatan Carreazo",
+  "brandSuffix": ".dev",
+  "location": "Cartagena, Colombia · UTC-5",
+  "whatsappNumber": "573015856174",
+  "email": "jhonatan.carreazoa@gmail.com",
+  "githubUrl": "https://github.com/jhonatancarreazo",
+  "linkedinUrl": "https://www.linkedin.com/in/jhonatancarreazo/",
+  "instagramUrl": "",
+  "footerTagline": "Fast, conversion-focused web development and frontend engineering from Cartagena, Colombia (UTC-5).",
+  "availability": {
+    "isAvailable": true,
+    "badge": "Available for Remote Roles & Freelance Projects",
+    "headline": "Ready to build a fast, reliable website for your business or product?",
+    "description": "Send me a message via email or WhatsApp. We'll review your goals, align on scope and timelines, and I'll provide a clear estimate with no hidden fees.",
+    "ctaLabel": "Message me on WhatsApp",
+    "whatsappMessage": "Hi Jhonatan, I reviewed your portfolio and would like to discuss a web project or opportunity.",
+    "reassurance": [
+      "Avg. response: < 2 hours",
+      "No upfront commitment",
+      "UTC-5 (US/Canada overlap)"
+    ]
+  }
+}

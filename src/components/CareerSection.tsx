@@ -1,14 +1,17 @@
 import React from 'react';
 import { Briefcase, FileDown, Mail, ArrowUpRight, MessageCircle } from 'lucide-react';
-import careerData from '../data/career.json' with { type: 'json' };
-import siteData from '../data/site.json' with { type: 'json' };
 import { buildWhatsAppUrl } from '../utils/whatsapp';
+import { getContent, type Lang } from '../i18n';
 
 interface CareerSectionProps {
   currentPhone: string;
+  lang?: Lang;
 }
 
-export const CareerSection: React.FC<CareerSectionProps> = ({ currentPhone }) => {
+export const CareerSection: React.FC<CareerSectionProps> = ({ currentPhone, lang = 'es' }) => {
+  const isEn = lang === 'en';
+  const { career: careerData, site: siteData } = getContent(lang);
+
   if (!careerData.disponibleEmpleo) return null;
 
   const cvUrl = careerData.cvUrl.trim();
@@ -71,7 +74,7 @@ export const CareerSection: React.FC<CareerSectionProps> = ({ currentPhone }) =>
                 className="inline-flex items-center gap-2 rounded-lg bg-emerald-400 hover:bg-emerald-300 px-5 py-2.5 text-sm font-semibold text-slate-950 transition-all active:scale-95"
               >
                 <FileDown className="w-4 h-4" />
-                <span>Ver / Descargar CV (PDF)</span>
+                <span>{isEn ? 'View / Download Resume (PDF)' : 'Ver / Descargar CV (PDF)'}</span>
               </a>
             )}
 
@@ -116,7 +119,7 @@ export const CareerSection: React.FC<CareerSectionProps> = ({ currentPhone }) =>
                 className="inline-flex items-center gap-2 rounded-lg border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 px-4 py-2.5 text-sm font-medium text-emerald-300 transition-colors"
               >
                 <MessageCircle className="w-4 h-4" />
-                <span>Escribir por WhatsApp</span>
+                <span>{isEn ? 'Message on WhatsApp' : 'Escribir por WhatsApp'}</span>
               </button>
             )}
           </div>
