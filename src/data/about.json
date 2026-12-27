@@ -4,7 +4,7 @@
   "paragraphs": [
     "Soy un Desarrollador Frontend radicado en Cartagena de Indias, Colombia. Mi formación combina conocimientos sólidos en desarrollo web con una trayectoria técnica en la industria corporativa.",
     "De la industria aprendí algo vital: la precisión, los procesos y el cumplimiento estricto de los plazos. En desarrollo web aplico esa misma mentalidad: no te entrego un código desordenado ni plantillas genéricas sobrecargadas, sino un sitio web confiable que tus clientes pueden abrir en cuestión de milisegundos desde cualquier celular en Colombia.",
-    "Estoy en una etapa activa de consolidación de mis primeros clientes independientes en desarrollo web. Eso significa que cada proyecto recibe mi dedicación total, trato directo sin intermediarios y precios transparentes y razonables sin las tarifas infladas de una agencia tradicional."
+    "Trabajo con trato directo, sin intermediarios ni costos inflados de agencia, aplicando la disciplina de procesos de la industria a cada línea de código para ofrecerte fechas claras, propiedad total y precios transparentes."
   ],
   "guarantees": [
     {
@@ -29,12 +29,16 @@
       "desc": "Diseño responsive de precisión visual sin desajustes móviles"
     },
     {
-      "name": "JavaScript & React",
-      "desc": "Interactividad dinámica, catálogos en vivo y componentes modulares"
+      "name": "JavaScript, TypeScript & React",
+      "desc": "Interactividad dinámica, catálogos en vivo y componentes modulares con Vite"
     },
     {
-      "name": "Firebase & Despliegues Cloud",
-      "desc": "Hosting de alta disponibilidad y gestión de datos ágil"
+      "name": "Git, GitHub & Despliegues Cloud",
+      "desc": "Control de versiones, Netlify, Firebase y hosting de alta disponibilidad"
+    },
+    {
+      "name": "Electron & SQLite (Escritorio)",
+      "desc": "Aplicaciones de punto de venta e inventario local con comunicación IPC"
     },
     {
       "name": "Integración Comercial WhatsApp",

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Mail, Globe, ArrowUp, ArrowUpRight } from 'lucide-react';
 import siteData from '../data/site.json' with { type: 'json' };
+import careerData from '../data/career.json' with { type: 'json' };
 
 interface FooterProps {
   currentPhone: string;
@@ -40,6 +41,9 @@ export const Footer: React.FC<FooterProps> = () => {
             <a href="#proceso" className="hover:text-white transition-colors">Proceso</a>
             <a href="#faq" className="hover:text-white transition-colors">Preguntas</a>
             <a href="#cotizador" className="hover:text-white transition-colors">Cotizador</a>
+            {careerData.disponibleEmpleo && (
+              <a href="#empleo" className="hover:text-white transition-colors">Empleo</a>
+            )}
           </div>
 
           {/* Back to top */}

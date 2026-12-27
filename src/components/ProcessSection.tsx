@@ -86,7 +86,7 @@ export const ProcessSection: React.FC = () => {
                   <div className="flex items-start gap-1.5 text-xs text-slate-400">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
                     <span>
-                      <strong className="text-slate-300 block">Entregable:</strong> {step.deliverable}
+                      <span className="font-semibold text-slate-300 block">Entregable:</span> {step.deliverable}
                     </span>
                   </div>
                 </div>

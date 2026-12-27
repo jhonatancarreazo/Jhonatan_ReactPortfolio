@@ -11,6 +11,7 @@ import { CtaFinalSection } from './components/CtaFinalSection';
 import { Footer } from './components/Footer';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { DEFAULT_WHATSAPP_NUMBER } from './utils/whatsapp';
+import { CareerSection } from './components/CareerSection';
 
 export default function App() {
   const [currentPhone] = useState<string>(DEFAULT_WHATSAPP_NUMBER);
@@ -29,6 +30,7 @@ export default function App() {
         <ProcessSection />
         <QuoteCalculator currentPhone={currentPhone} />
         <FaqSection currentPhone={currentPhone} />
+        <CareerSection currentPhone={currentPhone} />
         <CtaFinalSection currentPhone={currentPhone} />
       </main>
 

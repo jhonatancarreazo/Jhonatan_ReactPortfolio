@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
+import careerData from '../data/career.json' with { type: 'json' };
+
 
 interface NavbarProps {
   currentPhone: string;
@@ -16,6 +18,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPhone }) => {
     { label: 'Mi Proceso', href: '#proceso' },
     { label: 'Preguntas', href: '#faq' },
     { label: 'Cotizador', href: '#cotizador' },
+    ...(careerData.disponibleEmpleo ? [{ label: 'Empleo', href: '#empleo' }] : []),
   ];
 
   const handleWhatsAppClick = () => {

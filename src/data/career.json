@@ -1,0 +1,25 @@
+{
+  "disponibleEmpleo": true,
+  "etiqueta": "Colaboración y Empleo · Remoto o Cartagena",
+  "titulo": "¿Buscas sumar un desarrollador o perfil técnico comprometido a tu equipo?",
+  "resumen": "Además de desarrollar proyectos web independientes, estoy abierto a oportunidades laborales (tiempo completo, medio tiempo o contrato) en desarrollo frontend/web, soporte de aplicaciones, automatización y roles técnicos donde pueda aportar orden, código mantenible y orientación a resultados.",
+  "puntos": [
+    {
+      "titulo": "Lo que aporto hoy",
+      "detalle": "React, TypeScript, Vite, Tailwind CSS, JavaScript y HTML semántico; apps de escritorio con Electron + SQLite (IPC); despliegue en Netlify, Vercel y Firebase; y flujo con Git y GitHub."
+    },
+    {
+      "titulo": "Formación",
+      "detalle": "Estudiante activo de Ingeniería de Sistemas en UNAD (CCAV Cartagena), Técnico Profesional en Instrumentación Industrial y formación en desarrollo web y React en Coderhouse."
+    },
+    {
+      "titulo": "Experiencia transferible",
+      "detalle": "Más de 7 años en la industria (Tenaris Tubo Caribe, 2017–2024) inspeccionando entre 400 y 500 piezas por turno con control estricto de calidad y trazabilidad."
+    }
+  ],
+  "cvUrl": "",
+  "email": "jhonatan.carreazoa@gmail.com",
+  "linkedinUrl": "https://www.linkedin.com/in/jhonatancarreazo/",
+  "githubUrl": "https://github.com/jhonatancarreazo",
+  "whatsappMensaje": "Hola Jhonatan, vi tu portafolio y me gustaría conversar contigo sobre una oportunidad laboral o técnica."
+}
